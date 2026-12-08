@@ -86,3 +86,41 @@ Les animations réglées en JavaScript (`element.style.opacity = '1'`, etc.)
 ne sont pas concernées par cette limitation : les navigateurs n'appliquent
 `style-src` qu'aux attributs `style="..."` écrits dans le HTML et aux
 balises `<style>`, pas aux propriétés changées dynamiquement en JS.
+
+## Modernisation de la page d'accueil
+
+- **Mockup terminal animé** dans le hero (`.terminal-mockup`), à la place de
+  l'icône générique seule : fenêtre façon shell avec commandes `kubectl`/
+  `terraform` statiques et curseur clignotant, superposée au blob dégradé
+  d'origine (conservé en fond, flouté).
+- **Rotation du sous-titre** (`#roleRotator` dans `home.js`) : le mot après
+  « Spécialiste » change toutes les 2,6s parmi CI/CD, Kubernetes, Cloud
+  Native, Terraform, Ansible, Coordination d'équipes, avec un fondu CSS.
+- **Bandeau de statistiques** (`.stats-strip`) avec compteur animé
+  (`requestAnimationFrame`) déclenché au scroll via `IntersectionObserver` :
+  15+ ans, 50+ projets, 10+ outils, 100% télétravail.
+- **Nouvelle section « Comment je travaille »** (`.process-steps`) : 4 étapes
+  (Audit & Diagnostic, Plan d'action, Implémentation, Transfert & Support).
+- **Composants ajoutés à `script.js`** (donc sur les 5 pages) : barre de
+  progression de scroll en haut de page, bouton flottant de retour en haut,
+  et une classe `.scrolled` sur la navbar après 40px de défilement.
+
+## Page Astuces — articles complets avec modale de lecture
+
+Les cartes n'étaient que des résumés sans suite : clic impossible, aucun
+contenu technique réel derrière le texte d'accroche.
+
+- Chacune des 9 astuces (les 6 d'origine + 3 nouvelles : sécurisation des
+  secrets Kubernetes, gestion du state Terraform en équipe, déploiement
+  progressif/rollbacks avec Argo Rollouts) a maintenant un bouton
+  « Lire l'article » qui ouvre une modale (`#astuceModal`) avec un article
+  complet : sous-titres, listes à puces, bloc de code, encadré « à retenir ».
+- Le contenu complet de chaque article vit dans un `<div class="astuce-full
+  hidden">` à l'intérieur de sa carte (texte présent dans la page pour le
+  référencement) ; `astuces.js` clone son `innerHTML` dans la modale à
+  l'ouverture — contenu statique et entièrement maîtrisé, pas de risque XSS.
+- Nouvelle catégorie de filtre **Sécurité** (`data-filter="security"`), avec
+  sa propre couleur de badge dans `astuces.css`.
+- Temps de lecture affiché par carte (`.astuce-read-time`).
+- Vérifié en ligne : filtres, ouverture/fermeture de la modale (clic sur le
+  fond, bouton de fermeture, touche Échap), 0 erreur console.

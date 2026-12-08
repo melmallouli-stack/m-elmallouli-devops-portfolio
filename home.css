@@ -75,11 +75,15 @@
         }
         
         .tool-category h3 {
+            display: flex;
+            align-items: center;
+            min-height: 2.9rem;
             color: var(--primary-color);
             margin-bottom: 20px;
             padding-bottom: 10px;
             border-bottom: 2px solid var(--border-color);
             font-size: 1.2rem;
+            line-height: 1.3;
         }
         
         .category-tools {

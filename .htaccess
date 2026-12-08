@@ -1,0 +1,48 @@
+# ==========================================================================
+# Headers de sécurité — m-elmallouli.pages-perso.free.fr
+# A uploader à la RACINE du site (même dossier que index.html) via FTP.
+# free.fr (Apache, mutualisé) lit .htaccess et supporte mod_headers.
+# ==========================================================================
+
+<IfModule mod_headers.c>
+
+  # Force HTTPS pendant 1 an, y compris sous-domaines.
+  # (Le site redirige déjà HTTP->HTTPS ; ce header dit aux navigateurs de ne
+  # plus jamais retenter en HTTP, même sur un lien ou un favori existant.)
+  Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains"
+
+  # Empêche un navigateur de deviner un type de fichier différent du
+  # Content-Type envoyé par le serveur (protection contre certains XSS).
+  Header always set X-Content-Type-Options "nosniff"
+
+  # Interdit d'afficher le site dans une <iframe> sur un autre domaine
+  # (protection anti-clickjacking).
+  Header always set X-Frame-Options "SAMEORIGIN"
+
+  # N'envoie l'URL complète comme Referer qu'aux pages du même site ;
+  # seulement l'origine (sans chemin) vers un site tiers.
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+
+  # Désactive les API navigateur inutilisées par ce site.
+  Header always set Permissions-Policy "geolocation=(), camera=(), microphone=(), payment=(), usb=()"
+
+  # Politique de sécurité du contenu : n'autorise que les sources
+  # réellement utilisées par le site (vérifié dans le code des 5 pages) :
+  #   - cdnjs.cloudflare.com : Font Awesome (icônes)
+  #   - cdn.jsdelivr.net     : utilisé sur la page d'accueil
+  #   - fonts.googleapis.com / fonts.gstatic.com : Google Fonts
+  # 'unsafe-inline' est nécessaire car le site utilise des <script> et un
+  # attribut onsubmit en inline (contact.html) ; voir note de durcissement
+  # plus bas si tu veux le retirer.
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'self'; form-action 'self'"
+
+</IfModule>
+
+# ==========================================================================
+# Note de durcissement (optionnel, à faire plus tard) :
+# Le <script> inline de la page d'accueil et le "onsubmit=" de contact.html
+# obligent à garder 'unsafe-inline' ci-dessus, ce qui affaiblit un peu la
+# CSP sur script-src. Pour la durcir complètement : déplacer ce code inline
+# dans script.js, remplacer onsubmit="..." par un addEventListener() dans
+# script.js, puis retirer 'unsafe-inline' de script-src.
+# ==========================================================================

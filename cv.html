@@ -1,0 +1,1205 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CV DevOps Senior | Mohamed ELMALLOULI</title>
+    
+    <!-- CSS du site principal -->
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- Font Awesome pour les icônes -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+    
+    <!-- Styles spécifiques au CV -->
+    <style>
+        /* Styles CV */
+        .cv-page {
+            background: var(--background-light);
+            min-height: 100vh;
+            padding-top: 80px;
+        }
+
+        .cv-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Header CV */
+        .cv-header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            border-radius: var(--radius-xl);
+            padding: 40px;
+            margin-bottom: 30px;
+            text-align: center;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .cv-header h1 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .cv-title {
+            font-size: 1.4rem;
+            opacity: 0.9;
+            margin-bottom: 15px;
+            font-weight: 500;
+        }
+
+        .cv-tagline {
+            font-size: 1.1rem;
+            opacity: 0.85;
+            max-width: 800px;
+            margin: 0 auto 20px;
+            line-height: 1.6;
+        }
+
+        /* Boutons d'action */
+        .cv-actions {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+
+        .cv-actions .btn {
+            background: var(--card-bg);
+            color: var(--primary-light);
+            border: none;
+            padding: 10px 20px;
+            border-radius: var(--radius-full);
+            font-weight: 600;
+            cursor: pointer;
+            transition: all var(--transition-base);
+            font-size: 0.9rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            box-shadow: var(--shadow-md);
+        }
+
+        .cv-actions .btn:hover {
+            background: rgba(59, 130, 246, 0.12);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        /* Grille principale */
+        .cv-grid {
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        /* Cartes */
+        .cv-card {
+            background: var(--card-bg);
+            border-radius: var(--radius-xl);
+            padding: 25px;
+            box-shadow: var(--shadow-lg);
+            border: 1px solid var(--border-color);
+            margin-bottom: 20px;
+        }
+
+        .cv-card-title {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+            color: var(--primary-color);
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 10px;
+        }
+
+        /* Compétences */
+        .skill-item {
+            margin-bottom: 15px;
+        }
+
+        .skill-name {
+            font-weight: 500;
+            color: var(--text-dark);
+            margin-bottom: 5px;
+            font-size: 0.95rem;
+        }
+
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .skill-tag {
+            background: rgba(59, 130, 246, 0.12);
+            color: var(--primary-light);
+            padding: 4px 12px;
+            border-radius: 15px;
+            font-size: 0.85rem;
+            border: 1px solid rgba(59, 130, 246, 0.3);
+        }
+
+        /* Expériences professionnelles */
+        .experience-item {
+            margin-bottom: 25px;
+            padding-bottom: 25px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .experience-item:last-child {
+            border-bottom: none;
+        }
+
+        .exp-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 10px;
+        }
+
+        .exp-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        .exp-company {
+            color: var(--primary-color);
+            font-weight: 500;
+            font-size: 1rem;
+        }
+
+        .exp-period {
+            background: rgba(59, 130, 246, 0.12);
+            color: var(--primary-light);
+            padding: 4px 12px;
+            border-radius: 15px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            white-space: nowrap;
+        }
+
+        .exp-context {
+            color: var(--secondary-color);
+            font-weight: 500;
+            margin: 10px 0;
+            font-style: italic;
+        }
+
+        .exp-list {
+            list-style: none;
+            margin-top: 10px;
+        }
+
+        .exp-list li {
+            margin-bottom: 6px;
+            padding-left: 20px;
+            position: relative;
+            color: var(--text-gray);
+        }
+
+        .exp-list li::before {
+            content: '•';
+            position: absolute;
+            left: 0;
+            color: var(--primary-color);
+            font-weight: bold;
+        }
+
+        .coordination-highlight {
+            background: linear-gradient(135deg, rgba(37, 99, 235, 0.1), rgba(139, 92, 246, 0.1));
+            border-left: 4px solid var(--accent-color);
+            padding: 12px;
+            margin: 15px 0;
+            font-size: 0.95rem;
+            border-radius: 0 var(--radius-md) var(--radius-md) 0;
+        }
+
+        .tech-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 15px;
+        }
+
+        .tech-tag {
+            background: rgba(255, 255, 255, 0.07);
+            color: var(--text-gray);
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 0.8rem;
+        }
+
+        /* Contact info */
+        .contact-info {
+            list-style: none;
+        }
+
+        .contact-info li {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 15px;
+            padding: 10px;
+            background: var(--bg-elevated);
+            border-radius: var(--radius-md);
+        }
+
+        .contact-info i {
+            color: var(--primary-color);
+            width: 20px;
+            text-align: center;
+        }
+
+        /* Langues et centres d'intérêt */
+        .hobbies-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .hobby-item {
+            text-align: center;
+            padding: 15px;
+            background: var(--bg-elevated);
+            border-radius: var(--radius-md);
+            transition: var(--transition-base);
+        }
+
+        .hobby-item:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .hobby-item i {
+            color: var(--primary-color);
+            font-size: 1.5rem;
+            margin-bottom: 8px;
+        }
+
+        /* Éducation */
+        .education-item {
+            margin-bottom: 8px;
+            padding-bottom: 8px;
+            border-bottom: 1px dashed var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .education-item:last-child {
+            border-bottom: none;
+        }
+
+        .education-title {
+            font-weight: 500;
+            color: var(--text-dark);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .education-year {
+            color: var(--primary-color);
+            font-size: 0.9rem;
+            white-space: nowrap;
+        }
+
+        /* Footer CV */
+        .cv-footer {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border-color);
+            color: var(--text-gray);
+            font-size: 0.9rem;
+        }
+
+        /* Style pour la nouvelle disposition combinée */
+        .combined-section {
+            display: grid;
+            grid-template-rows: auto auto auto;
+            gap: 25px;
+        }
+
+        .section-divider {
+            border-top: 2px solid var(--border-color);
+            margin: 20px 0;
+            opacity: 0.6;
+        }
+
+        .compact-contact-info {
+            list-style: none;
+            padding: 0;
+        }
+
+        .compact-contact-info li {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 12px;
+            padding: 8px;
+            font-size: 0.9rem;
+        }
+
+        .compact-hobbies-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 8px;
+            margin-top: 10px;
+        }
+
+        .compact-hobby-item {
+            text-align: center;
+            padding: 10px;
+            background: var(--bg-elevated);
+            border-radius: var(--radius-md);
+            font-size: 0.85rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .cv-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            
+            .cv-header {
+                padding: 30px 20px;
+            }
+            
+            .cv-header h1 {
+                font-size: 2.2rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .cv-page {
+                padding-top: 70px;
+            }
+            
+            .cv-container {
+                padding: 15px;
+            }
+            
+            .cv-header {
+                padding: 25px 15px;
+            }
+            
+            .cv-header h1 {
+                font-size: 1.8rem;
+            }
+            
+            .cv-title {
+                font-size: 1.2rem;
+            }
+            
+            .cv-tagline {
+                font-size: 1rem;
+            }
+            
+            .exp-header {
+                flex-direction: column;
+                gap: 8px;
+            }
+            
+            .exp-period {
+                align-self: flex-start;
+            }
+            
+            .cv-actions {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .cv-actions .btn {
+                width: 100%;
+                max-width: 300px;
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .cv-header h1 {
+                font-size: 1.6rem;
+            }
+            
+            .skill-tags, .tech-tags {
+                gap: 6px;
+            }
+            
+            .skill-tag, .tech-tag {
+                font-size: 0.75rem;
+                padding: 3px 8px;
+            }
+            
+            .hobbies-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 8px;
+            }
+            
+            .hobby-item {
+                padding: 12px;
+            }
+        }
+
+        /* Styles d'impression - on force un thème clair lisible sur papier,
+           indépendamment du dark mode affiché à l'écran */
+        @media print {
+            :root {
+                --text-dark: #1e293b;
+                --text-gray: #475569;
+                --text-light: #64748b;
+                --card-bg: #ffffff;
+                --bg-elevated: #f7fafc;
+                --background-light: #ffffff;
+                --background-white: #ffffff;
+                --border-color: #e2e8f0;
+            }
+
+            @page {
+                margin: 0.4cm;
+                size: A4 portrait;
+            }
+
+            .navbar, .cv-actions, .menu-toggle {
+                display: none !important;
+            }
+
+            .cv-page {
+                padding-top: 0;
+                background: white !important;
+            }
+
+            body {
+                background: white !important;
+                background-image: none !important;
+            }
+            
+            .cv-header {
+                background: linear-gradient(135deg, var(--primary-color), var(--secondary-color)) !important;
+                color: white !important;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+                padding: 20px !important;
+                margin-bottom: 15px !important;
+                page-break-after: avoid;
+            }
+            
+            body {
+                font-size: 10pt !important;
+                line-height: 1.2 !important;
+            }
+            
+            .cv-grid {
+                display: grid !important;
+                grid-template-columns: 220px 1fr !important;
+                gap: 12px !important;
+                margin-bottom: 10px !important;
+            }
+            
+            .cv-card {
+                box-shadow: none !important;
+                border: 1px solid #ddd !important;
+                margin-bottom: 8px !important;
+                padding: 12px !important;
+                page-break-inside: avoid;
+            }
+            
+            .cv-card-title {
+                font-size: 1.1rem !important;
+                margin-bottom: 12px !important;
+                padding-bottom: 6px !important;
+            }
+            
+            .experience-item {
+                page-break-inside: avoid !important;
+                margin-bottom: 12px !important;
+                padding-bottom: 12px !important;
+            }
+            
+            .exp-header {
+                margin-bottom: 5px !important;
+            }
+            
+            .exp-title {
+                font-size: 1rem !important;
+            }
+            
+            .exp-company {
+                font-size: 0.9rem !important;
+            }
+            
+            .exp-period {
+                font-size: 0.8rem !important;
+                padding: 3px 8px !important;
+            }
+            
+            .exp-context {
+                font-size: 0.9rem !important;
+                margin: 5px 0 !important;
+            }
+            
+            .exp-list li {
+                font-size: 9pt !important;
+                line-height: 1.2 !important;
+                margin-bottom: 4px !important;
+                padding-left: 15px !important;
+            }
+            
+            .coordination-highlight {
+                font-size: 0.85rem !important;
+                padding: 8px !important;
+                margin: 10px 0 !important;
+            }
+            
+            .skill-item {
+                margin-bottom: 10px !important;
+            }
+            
+            .skill-tag, .tech-tag {
+                font-size: 0.75rem !important;
+                padding: 2px 8px !important;
+                margin-bottom: 3px !important;
+            }
+            
+            .contact-info li {
+                margin-bottom: 8px !important;
+                padding: 6px !important;
+                font-size: 0.85rem !important;
+            }
+            
+            .hobbies-grid {
+                grid-template-columns: repeat(2, 1fr) !important;
+                gap: 6px !important;
+                margin-top: 10px !important;
+            }
+            
+            .hobby-item {
+                padding: 8px !important;
+                font-size: 0.8rem !important;
+            }
+            
+            .education-item {
+                font-size: 0.85rem !important;
+                margin-bottom: 6px !important;
+                padding-bottom: 6px !important;
+            }
+            
+            .cv-footer {
+                margin-top: 15px !important;
+                padding-top: 15px !important;
+                font-size: 8pt !important;
+                page-break-before: avoid;
+            }
+            
+            /* Réduire les espacements globaux */
+            * {
+                margin-top: 0 !important;
+                margin-bottom: 0 !important;
+            }
+            
+            /* Optimisation spécifique pour tenir sur 2 pages */
+            .cv-header h1 {
+                font-size: 1.8rem !important;
+                margin-bottom: 5px !important;
+            }
+            
+            .cv-title {
+                font-size: 1.1rem !important;
+                margin-bottom: 8px !important;
+            }
+            
+            .cv-tagline {
+                font-size: 0.9rem !important;
+                line-height: 1.3 !important;
+                margin-bottom: 10px !important;
+            }
+            
+            /* Contrôler les sauts de page */
+            .experience-item:nth-child(3) {
+                page-break-before: always !important;
+            }
+            
+            /* Cacher le pied de page principal */
+            footer[style*="display: none"] {
+                display: none !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation principale du site -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="index.html" class="logo">
+                <svg class="logo-svg" id="main-logo" viewBox="0 0 250 40">
+                    <defs>
+                        <linearGradient id="logoGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                            <stop offset="0%" style="stop-color:#2563eb;stop-opacity:1" />
+                            <stop offset="100%" style="stop-color:#8b5cf6;stop-opacity:1" />
+                        </linearGradient>
+                        <filter id="logoGlow">
+                            <feGaussianBlur stdDeviation="1" result="blur"/>
+                            <feMerge>
+                                <feMergeNode in="blur"/>
+                                <feMergeNode in="SourceGraphic"/>
+                            </feMerge>
+                        </filter>
+                    </defs>
+                    
+                    <!-- Hexagone DevOps animé -->
+                    <g id="hexagon" class="logo-pulse">
+                        <path d="M25,20 L30,15 L40,15 L45,20 L40,25 L30,25 Z" 
+                              fill="url(#logoGrad)" filter="url(#logoGlow)"/>
+                        <path d="M30,17.5 L35,20 L30,22.5 L25,20 Z" fill="white" opacity="0.8"/>
+                        <circle cx="35" cy="20" r="1.5" fill="#10b981"/>
+                        <circle cx="25" cy="20" r="1.5" fill="#f59e0b"/>
+                    </g>
+                    
+                    <!-- Texte -->
+                    <text x="55" y="25" font-family="'Poppins', sans-serif" font-size="16" font-weight="700" fill="url(#logoGrad)">
+                        Mohamed EL MALLOULI 
+                    </text>
+                    <text x="55" y="35" font-family="'Inter', sans-serif" font-size="10" font-weight="400" fill="#94a3b8">
+                        DevOps Engineer
+                    </text>
+                </svg>
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html" class="active">Accueil</a></li>
+                <li><a href="cv.html">CV</a></li>
+                <li><a href="astuces.html">Astuces</a></li>
+                <li><a href="projets.html">Projets</a></li>
+                <li><a href="contact.html" class="btn-contact">Contact</a></li>
+            </ul>
+            <div class="menu-toggle">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page CV -->
+    <div class="cv-page">
+        <div class="cv-container">
+            <!-- En-tête CV professionnel -->
+            <header class="cv-header">
+                <h1>Mohamed EL MALLOULI</h1>
+                <div class="cv-title">Ingénieur DevOps Senior</div>
+                <div class="cv-title">Suivie - Gestion de Projets & Coordination d'équipes</div>
+                <p class="cv-tagline">
+                    Ingénieur DevOps avec plus de 15 ans d'expérience dans les environnements critiques.<br>
+                    Coordination d'équipes, gestion de projets et déploiement de solutions DevOps.<br>
+                    Passionné par l'accompagnement des équipes et l'amélioration continue des processus.
+                </p>
+                
+                <div class="cv-actions">
+                    <button class="btn" onclick="window.print()">
+                        <i class="fas fa-print"></i> Imprimer / PDF
+                    </button>
+                    <a href="index.html" class="btn">
+                        <i class="fas fa-home"></i> Retour au site
+                    </a>
+                    <a href="index.html#contact" class="btn">
+                        <i class="fas fa-envelope"></i> Me contacter
+                    </a>
+                </div>
+            </header>
+
+            <!-- Grid principal -->
+            <div class="cv-grid">
+                <!-- Colonne gauche UNIQUE avec toutes les sections -->
+                <div class="left-column">
+                    <!-- Carte unique avec les 3 sections combinées -->
+                    <div class="cv-card">
+                        <!-- Section Compétences Clés -->
+                        <div class="combined-section">
+                            <div>
+                                <h3 class="cv-card-title"><i class="fas fa-star"></i> Compétences Clés</h3>
+                                
+                                <div class="skill-item">
+                                    <div class="skill-name">Gestion de Projet & Coordination</div>
+                                    <div class="skill-tags">
+                                        <span class="skill-tag">Coordination d'équipes</span>
+                                        <span class="skill-tag">Gestion de projets</span>
+                                        <span class="skill-tag">Accompagnement</span>
+                                        <span class="skill-tag">Formation</span>
+                                        <span class="skill-tag">Support technique</span>
+                                        <span class="skill-tag">Encadrement d'équipe</span>
+                                    </div>
+                                </div>
+                                
+                                <div class="skill-item">
+                                    <div class="skill-name">DevOps & CI/CD</div>
+                                    <div class="skill-tags">
+                                        <span class="skill-tag">Kubernetes</span>
+                                        <span class="skill-tag">Docker</span>
+                                        <span class="skill-tag">Ansible</span>
+                                        <span class="skill-tag">GitLab CI/CD</span>
+                                        <span class="skill-tag">Jenkins</span>
+                                        <span class="skill-tag">AWX</span>
+                                    </div>
+                                </div>
+                                
+                                <div class="skill-item">
+                                    <div class="skill-name">Outils & Plateformes</div>
+                                    <div class="skill-tags">
+                                        <span class="skill-tag">Jira/Confluence</span>
+                                        <span class="skill-tag">Control-M</span>
+                                        <span class="skill-tag">ServiceNow</span>
+                                        <span class="skill-tag">ELK Stack</span>
+                                        <span class="skill-tag">Neo4j</span>
+                                        <span class="skill-tag">Octopus</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Divider -->
+                            <div class="section-divider"></div>
+
+                            <!-- Section Contact -->
+                            <div>
+                                <h3 class="cv-card-title"><i class="fas fa-address-card"></i> Contact</h3>
+                                <ul class="compact-contact-info">
+                                    <li>
+                                        <i class="fas fa-phone"></i>
+                                        <div>
+                                            <strong>Téléphone</strong><br>
+                                            06 32 58 35 01
+                                        </div>
+                                    </li>
+                                    <li>
+                                        <i class="fas fa-envelope"></i>
+                                        <div>
+                                            <strong>Email</strong><br>
+                                            m.elmallouli@outlook.com
+                                        </div>
+                                    </li>
+                                    <li>
+                                        <i class="fas fa-globe"></i>
+                                        <div>
+                                            <strong>Site web</strong><br>
+                                            m.elmallouli.free.fr
+                                        </div>
+                                    </li>
+                                </ul>
+                            </div>
+
+                            <!-- Divider -->
+                            <div class="section-divider"></div>
+
+                            <!-- Section Langues & Centres d'intérêt -->
+                            <div>
+                                <h3 class="cv-card-title"><i class="fas fa-globe"></i> Langues & Centres d'intérêt</h3>
+                                
+                                <div style="margin-bottom: 15px;">
+                                    <strong><i class="fas fa-language"></i> Anglais :</strong> Niveau opérationnel (échanges techniques internationaux)
+                                </div>
+                                
+                                <h4 style="margin-bottom: 8px; color: var(--text-gray); font-size: 0.95rem;">
+                                    <i class="fas fa-heart"></i> Centres d'intérêt
+                                </h4>
+                                <div class="compact-hobbies-grid">
+                                    <div class="compact-hobby-item">
+                                        <i class="fas fa-futbol"></i>
+                                        <div>Football</div>
+                                    </div>
+                                    <div class="compact-hobby-item">
+                                        <i class="fas fa-swimmer"></i>
+                                        <div>Natation</div>
+                                    </div>
+                                    <div class="compact-hobby-item">
+                                        <i class="fas fa-hiking"></i>
+                                        <div>Randonnée</div>
+                                    </div>
+                                    <div class="compact-hobby-item">
+                                        <i class="fas fa-bicycle"></i>
+                                        <div>VTT</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Colonne droite : Expériences -->
+                <div class="right-column">
+                    <!-- Expériences professionnelles -->
+                    <div class="cv-card">
+                        <h3 class="cv-card-title"><i class="fas fa-briefcase"></i> Expérience Professionnelle</h3>
+                        
+                        <!-- Expérience actuelle -->
+                        <div class="experience-item">
+                            <div class="exp-header">
+                                <div>
+                                    <div class="exp-title">Ingénieur DevOps Senior</div>
+                                    <div class="exp-company">Crédit Agricole Payment Services (CAPS)</div>
+                                </div>
+                                <div class="exp-period">Depuis 11/2023</div>
+                            </div>
+                            
+                            <div class="exp-context">Projet SCID – Socle Commun d'Intégration et de Déploiement</div>
+                            
+                            <ul class="exp-list">
+                                <li>Participation au déploiement de la plateforme CI/CD SCID</li>
+                                <li>Coordination et accompagnement des équipes projets pour les déploiements via AWX, Jenkins, Argo CD (modèles, pipelines, automatisation)</li>
+                                <li>Contribution a la standardisation DevOps et modernisation des chaînes CI/CD</li>
+                                <li>Migration Jira Data Center → Jira Cloud : Administration et gestion des projets, workflows, automatisations et gestions des groupes et utilisateurs</li>
+                                <li>Gestion transverse des outils Jira, Nexus, GitLab, SonarQube de l'usine logicielle "La FORGE"</li>
+                            </ul>
+                            
+                            <div class="coordination-highlight">
+                                <strong>Coordination & Gestion :</strong> Administration des groupes et utilisateurs Jira Cloud, coordination Appops/sécurité/Atlassian, 
+                                accompagnement utilisateurs, support aux équipes projets et AppOps, migration de la FORGE vers SCID et décommissionement de l'ancienne plateforme.
+                            </div>
+                            
+                            <div class="tech-tags">
+                                <span class="tech-tag">AWX</span>
+                                <span class="tech-tag">Jira & Confluence Cloud</span>
+                                <span class="tech-tag">GitLab</span>
+                                <span class="tech-tag">Nexus</span>
+                                <span class="tech-tag">SonarQube</span>
+                                <span class="tech-tag">CI/CD</span>
+                                <span class="tech-tag">Artifactory/Xray</span>
+                                <span class="tech-tag">Argo CD</span>
+                            </div>
+                        </div>
+
+                        <!-- CA-GIP -->
+                        <div class="experience-item">
+                            <div class="exp-header">
+                                <div>
+                                    <div class="exp-title">Ingénieur DevOps</div>
+                                    <div class="exp-company">Crédit Agricole Group Infrastructure Platform (CA-GIP)</div>
+                                </div>
+                                <div class="exp-period">02/2020 – 10/2023</div>
+                            </div>
+                            
+                            <div class="exp-context">Middleware – Control-M & CFT</div>
+                            
+                            <ul class="exp-list">
+                                <li>Mise en place du workflow de « Release Automation » et du modèle opérationnel (Ansible, Rundeck, GitLab)</li>
+                                <li>Déploiement de solutions sur la plateforme Kubernetes (modèles de déploiement, configuration des ressources)</li>
+                                <li>Développement Python & publication de l'API Control-M dans WSO2 via pipeline GitLab</li>
+                                <li>Installation et configuration des GitLab Runners</li>
+                                <li>Mise en place des solutions de déploiements continus pour les agents Control-M via APIs GitLab et AWX</li>
+                            </ul>
+                            
+                            <div class="coordination-highlight">
+                                <strong>Coordination & Gestion :</strong> Support et formation de l'équipe ISAP (Singapour) sur les processus CI/CD, 
+                                collaboration avec l'équipe Socle CA-GIP pour les formations Control-M Administration.
+                            </div>
+                            
+                            <div class="tech-tags">
+                                <span class="tech-tag">Kubernetes</span>
+                                <span class="tech-tag">Python</span>
+                                <span class="tech-tag">Ansible</span>
+                                <span class="tech-tag">GitLab CI/CD</span>
+                                <span class="tech-tag">Control-M</span>
+                                <span class="tech-tag">WSO2</span>
+                                <span class="tech-tag">Rundeck</span>
+                            </div>
+                        </div>
+
+                        <!-- CA-CIB -->
+                        <div class="experience-item">
+                            <div class="exp-header">
+                                <div>
+                                    <div class="exp-title">Ingénieur DevOps</div>
+                                    <div class="exp-company">Crédit Agricole Corporate and Investment Bank (CA-CIB)</div>
+                                </div>
+                                <div class="exp-period">01/2017 – 02/2020</div>
+                            </div>
+                            
+                            <div class="exp-context">Projets CIRRUS (Titrisation & Sécurisation) & ClientLive (CRM)</div>
+                            
+                            <ul class="exp-list">
+                                <li>Au sein de l'équipe de développement (40 personnes) pour assurer le déploiement continu sur les différents environnements via Octopus</li>
+                                <li>Installation et configuration des bases Event-Store et Neo4j (sauvegarde, restauration)</li>
+                                <li>Déploiement Ansible et automatisation d'installation IIS et création de sites web</li>
+                                <li>Création et configuration des Jobs Control-M et CFT</li>
+                                <li>Installation et supervision des serveurs et applications via ELK</li>
+                            </ul>
+                            
+                            <div class="coordination-highlight">
+                                <strong>Coordination & Gestion :</strong> Support auprès des équipes développement, création et administration des VMs sur cloud privé HP, 
+                                gestion des demandes avec ServiceNow, coordination avec les différentes équipes techniques.
+                            </div>
+                            
+                            <div class="tech-tags">
+                                <span class="tech-tag">Octopus</span>
+                                <span class="tech-tag">Neo4j</span>
+                                <span class="tech-tag">Event-Store</span>
+                                <span class="tech-tag">ELK Stack</span>
+                                <span class="tech-tag">Ansible</span>
+                                <span class="tech-tag">ServiceNow</span>
+                                <span class="tech-tag">Control-M</span>
+                            </div>
+                        </div>
+
+                        <!-- AXA -->
+                        <div class="experience-item">
+                            <div class="exp-header">
+                                <div>
+                                    <div class="exp-title">Ingénieur de Production Digital WEB</div>
+                                    <div class="exp-company">AXA – AS International Group</div>
+                                </div>
+                                <div class="exp-period">04/2016 – 12/2016</div>
+                            </div>
+                            
+                            <div class="exp-context">Application Web Digital – Site AXA.FR</div>
+                            
+                            <ul class="exp-list">
+                                <li>Intégration et exploitation des applications WEB pour le site AXA.FR</li>
+                                <li>Préparation des environnements de préproduction et production & livraison de package applicatif et SQL</li>
+                                <li>Configuration des serveurs WEB : Site, pool, logs, authentification, Tomcat, cluster</li>
+                                <li>Automatisation des traitements TWS : indexation ELK, purge logs, traitement de données</li>
+                            </ul>
+                            
+                            <div class="coordination-highlight">
+                                <strong>Coordination & Gestion :</strong> Pilotage passage en production, gestion de changement, coordination transverse DEV/DBA/SSI/Pilotage/Client, 
+                                rédaction et mise à jour des dossiers d'exploitation, transfert de compétences aux équipes RUN.
+                            </div>
+                            
+                            <div class="tech-tags">
+                                <span class="tech-tag">IIS</span>
+                                <span class="tech-tag">Tomcat</span>
+                                <span class="tech-tag">MQSeries</span>
+                                <span class="tech-tag">ELK</span>
+                                <span class="tech-tag">TWS</span>
+                            </div>
+                        </div>
+
+                        <!-- ORANGE - France Télécoms -->
+                        <div class="experience-item">
+                            <div class="exp-header">
+                                <div>
+                                    <div class="exp-title">Expert technique & Architecte – Responsable d'équipe</div>
+                                    <div class="exp-company">Orange - France Télécoms</div>
+                                </div>
+                                <div class="exp-period">2008 – 2011</div>
+                            </div>
+                            
+                            <div class="exp-context">Projet Symphonie – Application d'obligation légale</div>
+                            
+                            <ul class="exp-list">
+                                <li>Encadrement d'une équipe de 4 personnes – Animation quotidienne et montée en compétence</li>
+                                <li>Collaboration étroite avec la MOA sur le projet Symphonie (application soumise à obligation légale - Réquisition judiciaire)</li>
+                                <li>Architecture technique et gestion de volumes de données critiques (185 To) – Alimentation ADOPI</li>
+                                <li>Garant de la conformité légale, sécurité et performance des solutions techniques</li>
+                                <li>Coordination réglementaire avec les autorités de contrôle et les équipes juridiques</li>
+                                <li>Migration d'architecture et optimisation des performances des systèmes</li>
+                            </ul>
+                            
+                            <div class="coordination-highlight">
+                                <strong>Management & Leadership :</strong> Responsable de l'équipe technique, animation des réunions quotidiennes, 
+                                évaluation des compétences, plan de formation, répartition des charges de travail et suivi des objectifs individuels.
+                            </div>
+                            
+                            <div class="tech-tags">
+                                <span class="tech-tag">Gestion d'équipe</span>
+                                <span class="tech-tag">Architecture</span>
+                                <span class="tech-tag">Big Data (185 To)</span>
+                                <span class="tech-tag">Conformité légale</span>
+                                <span class="tech-tag">Sécurité</span>
+                                <span class="tech-tag">Performance</span>
+                                <span class="tech-tag">Coordination</span>
+                            </div>
+                        </div>
+
+                        <!-- Expériences antérieures résumées -->
+                        <div class="experience-item">
+                            <div class="exp-header">
+                                <div>
+                                    <div class="exp-title">Expériences Antérieures</div>
+                                    <div class="exp-company">Environnements Banque, Assurance, Télécom</div>
+                                </div>
+                                <div class="exp-period">2005 – 2016</div>
+                            </div>
+                            
+                            <ul class="exp-list">
+                                <li><strong>Natixis (2014-2016)</strong> : Ingénieur de Production Equities/Commodities Markets – Ordonnancement Control-M, monitoring, industrialisation</li>
+                                <li><strong>Crédit Agricole CIB (2011-2014)</strong> : Ingénieur de production & Chef de projet ISIS – Administration BIZTALK, coordination ITS-ISAP</li>
+                                <li><strong>Bouygues Telecom, PSA, Essilor, SFR, Cegetel (2005-2008)</strong> : Ingénieur d'exploitation et de qualification – Supervision, automatisation, support N2/N3</li>
+                            </ul>
+                        </div>
+                    
+
+                    <!-- Formations -->
+                    <div class="cv-card">
+                        <h3 class="cv-card-title">Formations & Diplômes</h3>
+                        
+                        <div class="education-item">
+                            <div class="education-title">
+                                <span class="edu-icon">🎓</span> AXWAY – Secure Transport
+                            </div>
+                            <div class="education-year">2023</div>
+                        </div>
+
+                        <div class="education-item">
+                            <div class="education-title">
+                                <span class="edu-icon">🎓</span> BMC – Administrateur Control-M
+                            </div>
+                            <div class="education-year">2020</div>
+                        </div>
+
+                        <div class="education-item">
+                            <div class="education-title">
+                                <span class="edu-icon">🎓</span> ENSIMAG – Formation AS400 (IBM System)
+                            </div>
+                            <div class="education-year">2007</div>
+                        </div>
+                        
+                        <div class="education-item">
+                            <div class="education-title">
+                                <span class="edu-icon">🎓</span> Maîtrise EEA option Réseaux & Télécoms – Lille1
+                            </div>
+                            <div class="education-year">2002</div>
+                        </div>
+
+                        <div class="education-item">
+                            <div class="education-title">
+                                <span class="edu-icon">🎓</span> Licence IE Ingénierie Electrique – Béthune
+                            </div>
+                            <div class="education-year">2000</div>
+                        </div>                
+
+                        <div class="education-item">
+                            <div class="education-title">
+                                <span class="edu-icon">🎓</span> BTS Electronique – Arras
+                            </div>
+                            <div class="education-year">1999</div>
+                        </div>  
+                    </div>
+                </div>
+            </div>
+        </div>
+
+            <!-- Footer CV -->
+            <div class="cv-footer">
+                <p>CV Ingénieur DevOps Senior – Coordination & Gestion de Projets</p>
+                <p style="margin-top: 10px;">Disponible pour des missions exigeantes en environnement critique</p>
+                <p style="margin-top: 5px; font-size: 0.85rem;">
+                    <a href="index.html">Retour au site</a> | 
+                    <a href="index.html#contact">Me contacter</a> | 
+                    <a href="javascript:window.print()">Imprimer cette page</a>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer principal du site -->
+    <footer style="display: none;">
+        <div class="container">
+            <p>&copy; <span id="current-year">2023</span> m.elmallouli.free.fr - Tous droits réservés</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript du site -->
+    <script src="script.js"></script>
+    
+    <!-- Script spécifique CV -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Animation progressive des cartes d'expérience
+            const experienceItems = document.querySelectorAll('.experience-item');
+            experienceItems.forEach((item, index) => {
+                setTimeout(() => {
+                    item.style.opacity = '1';
+                    item.style.transform = 'translateY(0)';
+                }, 100 * index);
+            });
+            
+            // Initial state
+            experienceItems.forEach(item => {
+                item.style.opacity = '0';
+                item.style.transform = 'translateY(20px)';
+                item.style.transition = 'opacity 0.3s ease, transform 0.3s ease';
+            });
+            
+            // Instructions d'impression améliorées
+            const printBtns = document.querySelectorAll('.cv-actions .btn, [href="javascript:window.print()"]');
+            printBtns.forEach(btn => {
+                btn.addEventListener('click', function(e) {
+                    if (this.onclick || this.getAttribute('href') === 'javascript:window.print()') {
+                        alert('💡 Astuces pour une impression parfaite :\n\n1. Choisissez "Enregistrer au format PDF"\n2. Cochez ✅ "Imprimer les arrière-plans"\n3. Décochez ❌ "En-têtes et pieds de page"\n4. Marges : "Aucune" ou "Minimum"\n5. Mise à l\'échelle : 100%\n\nLe CV est optimisé pour 2 pages maximum.');
+                    }
+                });
+            });
+        });
+
+        // Optimisation pour impression
+        document.addEventListener('DOMContentLoaded', function() {
+            const printBtns = document.querySelectorAll('.cv-actions .btn, [href="javascript:window.print()"]');
+            printBtns.forEach(btn => {
+                btn.addEventListener('click', function(e) {
+                    if (this.onclick || this.getAttribute('href') === 'javascript:window.print()') {
+                        // Appliquer des styles d'optimisation avant impression
+                        optimizeForPrint();
+                        
+                        setTimeout(() => {
+                            window.print();
+                            setTimeout(() => {
+                                resetAfterPrint();
+                            }, 100);
+                        }, 100);
+                    }
+                });
+            });
+            
+            function optimizeForPrint() {
+                // Réduire temporairement les marges et espacements
+                document.body.classList.add('printing');
+                
+                // Compacter les expériences
+                const experienceItems = document.querySelectorAll('.experience-item');
+                experienceItems.forEach(item => {
+                    item.style.paddingBottom = '8px';
+                    item.style.marginBottom = '8px';
+                });
+                
+                // Réduire la taille des titres
+                const cardTitles = document.querySelectorAll('.cv-card-title');
+                cardTitles.forEach(title => {
+                    title.style.fontSize = '1.1rem';
+                    title.style.marginBottom = '10px';
+                });
+                
+                // Réduire la taille des tags
+                const tags = document.querySelectorAll('.skill-tag, .tech-tag');
+                tags.forEach(tag => {
+                    tag.style.padding = '2px 6px';
+                    tag.style.fontSize = '0.7rem';
+                    tag.style.margin = '1px';
+                });
+                
+                // Réduire l'espacement dans la section combinée
+                const combinedSection = document.querySelector('.combined-section');
+                if (combinedSection) {
+                    combinedSection.style.gap = '15px';
+                }
+                
+                const sectionDividers = document.querySelectorAll('.section-divider');
+                sectionDividers.forEach(divider => {
+                    divider.style.margin = '10px 0';
+                });
+            }
+            
+            function resetAfterPrint() {
+                document.body.classList.remove('printing');
+            }
+        });
+    </script>
+</body>
+</html>

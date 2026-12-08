@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Portfolio DevOps de Mohamed ELMALLOULI - Ingénieur DevOps Senior avec 15+ ans d'expérience">
+    <title>Mohamed ELMALLOULI | Ingénieur DevOps Senior</title>
+    
+    <!-- CSS local -->
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    
+    <!-- Styles supplémentaires pour les logos -->
+    <style>
+        /* Spécificités pour la page d'accueil */
+        .tool-stack {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+            margin: 30px 0;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(10px);
+            border-radius: var(--radius-lg);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        
+        .tool-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 15px;
+            background: var(--card-bg);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-md);
+            transition: all var(--transition-base);
+            width: 100px;
+            border: 1px solid var(--border-color);
+        }
+        
+        .tool-item:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--primary-color);
+        }
+        
+        .tool-icon {
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 10px;
+        }
+        
+        .tool-icon img {
+            width: 40px;
+            height: 40px;
+            object-fit: contain;
+        }
+        
+        .tool-name {
+            font-size: 0.8rem;
+            text-align: center;
+            color: var(--text-dark);
+            font-weight: 500;
+        }
+        
+        /* Section outils DevOps */
+        .devops-tools {
+            padding: 100px 0;
+        }
+        
+        .tools-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin-top: 40px;
+        }
+        
+        .tool-category {
+            background: var(--card-bg);
+            border-radius: var(--radius-xl);
+            padding: 30px;
+            box-shadow: var(--shadow-lg);
+            border: 1px solid var(--border-color);
+        }
+        
+        .tool-category h3 {
+            color: var(--primary-color);
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--border-color);
+            font-size: 1.2rem;
+        }
+        
+        .category-tools {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+        }
+        
+        .category-tool {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 12px;
+            background: var(--card-bg);
+            border-radius: var(--radius-md);
+            transition: all var(--transition-base);
+            border: 1px solid var(--border-color);
+        }
+        
+        .category-tool:hover {
+            transform: translateY(-3px);
+            background: var(--primary-light);
+            border-color: var(--primary-color);
+        }
+        
+        .category-tool:hover span {
+            color: white;
+        }
+        
+        .category-tool img {
+            width: 30px;
+            height: 30px;
+            margin-bottom: 8px;
+            filter: grayscale(100%);
+            transition: filter var(--transition-base);
+        }
+        
+        .category-tool:hover img {
+            filter: grayscale(0%) brightness(100);
+        }
+        
+        .category-tool span {
+            font-size: 0.7rem;
+            text-align: center;
+            color: var(--text-gray);
+            font-weight: 500;
+        }
+        
+        /* Badges certifications */
+        .certifications {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 40px;
+        }
+        
+        .cert-badge {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 20px;
+            background: var(--card-bg);
+            border-radius: var(--radius-full);
+            box-shadow: var(--shadow-md);
+            font-weight: 500;
+            color: var(--primary-color);
+            border: 1px solid var(--border-color);
+        }
+        
+        .cert-badge i {
+            color: var(--warning);
+        }
+        
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .service-card {
+            text-align: center;
+            padding: 40px 30px;
+        }
+        
+        .company-logo {
+            background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+            color: white;
+            width: 70px;
+            height: 70px;
+            border-radius: var(--radius-lg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 25px;
+            font-size: 1.8rem;
+            box-shadow: var(--shadow-md);
+        }
+        
+        .service-card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+            color: var(--text-dark);
+        }
+        
+        .service-card p {
+            color: var(--text-gray);
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+        
+        .tech-logos {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .tech-logos img {
+            width: 30px;
+            height: 30px;
+            filter: grayscale(100%);
+            transition: all var(--transition-base);
+        }
+        
+        .tech-logos img:hover {
+            filter: grayscale(0%);
+            transform: scale(1.2);
+        }
+        
+        /* Section Contact */
+        .contact {
+            background: linear-gradient(135deg, var(--bg-base) 0%, var(--bg-elevated) 100%);
+        }
+        
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 40px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        
+        .contact-info, .contact-form {
+            background: var(--card-bg);
+            border-radius: var(--radius-xl);
+            padding: 40px;
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .contact-info h3, .contact-form h3 {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            color: var(--primary-color);
+        }
+        
+        .contact-info p {
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--text-gray);
+        }
+        
+        .contact-info i {
+            color: var(--primary-color);
+            width: 20px;
+        }
+        
+        /* Logo animation */
+        #hexagon {
+            transition: transform 0.3s ease;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .tool-stack {
+                gap: 10px;
+            }
+            
+            .tool-item {
+                width: 80px;
+                padding: 10px;
+            }
+            
+            .tool-icon {
+                width: 40px;
+                height: 40px;
+            }
+            
+            .tool-icon img {
+                width: 30px;
+                height: 30px;
+            }
+            
+            .category-tools {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .tools-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation avec logo animé -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="index.html" class="logo">
+                <svg class="logo-svg" id="main-logo" viewBox="0 0 250 40">
+                    <defs>
+                        <linearGradient id="logoGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                            <stop offset="0%" style="stop-color:#2563eb;stop-opacity:1" />
+                            <stop offset="100%" style="stop-color:#8b5cf6;stop-opacity:1" />
+                        </linearGradient>
+                        <filter id="logoGlow">
+                            <feGaussianBlur stdDeviation="1" result="blur"/>
+                            <feMerge>
+                                <feMergeNode in="blur"/>
+                                <feMergeNode in="SourceGraphic"/>
+                            </feMerge>
+                        </filter>
+                    </defs>
+                    
+                    <!-- Hexagone DevOps animé -->
+                    <g id="hexagon" class="logo-pulse">
+                        <path d="M25,20 L30,15 L40,15 L45,20 L40,25 L30,25 Z" 
+                              fill="url(#logoGrad)" filter="url(#logoGlow)"/>
+                        <path d="M30,17.5 L35,20 L30,22.5 L25,20 Z" fill="white" opacity="0.8"/>
+                        <circle cx="35" cy="20" r="1.5" fill="#10b981"/>
+                        <circle cx="25" cy="20" r="1.5" fill="#f59e0b"/>
+                    </g>
+                    
+                    <!-- Texte -->
+                    <text x="55" y="25" font-family="'Poppins', sans-serif" font-size="16" font-weight="700" fill="url(#logoGrad)">
+                        Mohamed EL MALLOULI
+                    </text>
+                    <text x="55" y="35" font-family="'Inter', sans-serif" font-size="10" font-weight="400" fill="#94a3b8">
+                        DevOps Engineer
+                    </text>
+                </svg>
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html" class="active">Accueil</a></li>
+                <li><a href="cv.html">CV</a></li>
+                <li><a href="astuces.html">Astuces</a></li>
+                <li><a href="projets.html">Projets</a></li>
+                <li><a href="contact.html" class="btn-contact">Contact</a></li>
+            </ul>
+            <div class="menu-toggle">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section avec logos -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Ingénieur <span class="highlight">DevOps</span> Senior</h1>
+                <p class="subtitle">15+ ans d'expérience en environnements critiques</p>
+                <p>Spécialiste CI/CD, Kubernetes, Cloud Native & Coordination d'équipes</p>
+                <p class="availability-badge"><i class="fas fa-moon"></i> Missions courtes en freelance, disponible en soirée et le week-end</p>
+                
+                <div class="hero-buttons">
+                    <a href="projets.html" class="btn">
+                        <i class="fas fa-rocket"></i> Voir mes projets
+                    </a>
+                    <a href="contact.html" class="btn btn-outline">
+                        <i class="fas fa-envelope"></i> Me contacter
+                    </a>
+                </div>
+                
+                <!-- Stack technique -->
+                <div class="tool-stack">
+                    <div class="tool-item">
+                        <div class="tool-icon">
+                            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/kubernetes/kubernetes-plain.svg" alt="Kubernetes">
+                        </div>
+                        <span class="tool-name">Kubernetes</span>
+                    </div>
+                    <div class="tool-item">
+                        <div class="tool-icon">
+                            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.svg" alt="Docker">
+                        </div>
+                        <span class="tool-name">Docker</span>
+                    </div>
+                    <div class="tool-item">
+                        <div class="tool-icon">
+                            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/ansible/ansible-original.svg" alt="Ansible">
+                        </div>
+                        <span class="tool-name">Ansible</span>
+                    </div>
+                    <div class="tool-item">
+                        <div class="tool-icon">
+                            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/gitlab/gitlab-original.svg" alt="GitLab">
+                        </div>
+                        <span class="tool-name">GitLab CI/CD</span>
+                    </div>
+                    <div class="tool-item">
+                        <div class="tool-icon">
+                            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/jenkins/jenkins-original.svg" alt="Jenkins">
+                        </div>
+                        <span class="tool-name">Jenkins</span>
+                    </div>
+                    <div class="tool-item">
+                        <div class="tool-icon">
+                            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/jira/jira-original.svg" alt="Jira">
+                        </div>
+                        <span class="tool-name">Jira/Confluence</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="hero-image">
+                <!-- Remplacez par votre photo -->
+                <div class="avatar-placeholder">
+                    <i class="fas fa-user-tie"></i>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Outils DevOps -->
+    <section class="devops-tools">
+        <div class="container">
+            <h2 class="section-title">Stack Technique Complète</h2>
+            <p class="section-subtitle">Outils et technologies que je maîtrise</p>
+            
+            <div class="tools-grid">
+                <!-- CI/CD -->
+                <div class="tool-category">
+                    <h3><i class="fas fa-code-branch"></i> CI/CD & Pipeline</h3>
+                    <div class="category-tools">
+                        <div class="category-tool">
+                            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/gitlab/gitlab-original.svg" alt="GitLab">
+                            <span>GitLab CI</span>
+                        </div>
+                        <div class="category-tool">
+                            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/jenkins/jenkins-original.svg" alt="Jenkins">
+                            <span>Jenkins</span>
+                        </div>
+                        <div class="category-tool">
+                            <img src="https://cdn.jsdelivr.net/npm/simple-icons@v6/icons/argoproj.svg" alt="ArgoCD">
+                            <span>Argo CD</span>
+                        </div>
+                        <div class="category-tool">
+                            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg" alt="GitHub">
+                            <span>GitHub Actions</span>
+                        </div>
+                        <div class="category-tool">
+                            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/bitbucket/bitbucket-original.svg" alt="Bitbucket">
+                            <span>Bitbucket</span>
+                        </div>
+                        <div class="category-tool">
+                            <img src="https://cdn.jsdelivr.net/npm/simple-icons@v6/icons/octopusdeploy.svg" alt="Octopus">
+                            <span>Octopus Deploy</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Containers & Orchestration -->
+                <div class="tool-category">
+                    <h3><i class="fas fa-ship"></i> Containers & Orchestration</h3>
+                    <div class="category-tools">
+                        <div class="category-tool">
+                            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/kubernetes/kubernetes-plain.svg" alt="Kubernetes">
+                            <span>Kubernetes</span>
+                        </div>
+                        <div class="category-tool">
+                            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.svg" alt="Docker">
+                            <span>Docker</span>
+                        </div>
+                        <div class="category-tool">
+                            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/helm/helm-original.svg" alt="Helm">
+                            <span>Helm</span>
+                        </div>
+                        <div class="category-tool">
+                            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/rancher/rancher-original.svg" alt="Rancher">
+                            <span>Rancher</span>
+                        </div>
+                        <div class="category-tool">
+                            <img src="https://cdn.jsdelivr.net/npm/simple-icons@v6/icons/openshift.svg" alt="OpenShift">
+                            <span>OpenShift</span>
+                        </div>
+                        <div class="category-tool">
+                            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/terraform/terraform-original.svg" alt="Terraform">
+                            <span>Terraform</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Monitoring & Observability -->
+                <div class="tool-category">
+                    <h3><i class="fas fa-chart-line"></i> Monitoring & Observability</h3>
+                    <div class="category-tools">
+                        <div class="category-tool">
+                            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/prometheus/prometheus-original.svg" alt="Prometheus">
+                            <span>Prometheus</span>
+                        </div>
+                        <div class="category-tool">
+                            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/grafana/grafana-original.svg" alt="Grafana">
+                            <span>Grafana</span>
+                        </div>
+                        <div class="category-tool">
+                            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/elasticsearch/elasticsearch-original.svg" alt="Elasticsearch">
+                            <span>ELK Stack</span>
+                        </div>
+                        <div class="category-tool">
+                            <img src="https://cdn.jsdelivr.net/npm/simple-icons@v6/icons/dynatrace.svg" alt="Dynatrace">
+                            <span>Dynatrace</span>
+                        </div>
+                        <div class="category-tool">
+                            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/splunk/splunk-original.svg" alt="Splunk">
+                            <span>Splunk</span>
+                        </div>
+                        <div class="category-tool">
+                            <img src="https://cdn.jsdelivr.net/npm/simple-icons@v6/icons/datadog.svg" alt="Datadog">
+                            <span>Datadog</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Gestion & Collaboration -->
+                <div class="tool-category">
+                    <h3><i class="fas fa-tasks"></i> Gestion & Collaboration</h3>
+                    <div class="category-tools">
+                        <div class="category-tool">
+                            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/jira/jira-original.svg" alt="Jira">
+                            <span>Jira</span>
+                        </div>
+                        <div class="category-tool">
+                            <img src="https://cdn.jsdelivr.net/npm/simple-icons@v6/icons/atlassian.svg" alt="Confluence">
+                            <span>Confluence</span>
+                        </div>
+                        <div class="category-tool">
+                            <img src="https://cdn.jsdelivr.net/npm/simple-icons@v6/icons/servicenow.svg" alt="ServiceNow">
+                            <span>ServiceNow</span>
+                        </div>
+                        <div class="category-tool">
+                            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/trello/trello-plain.svg" alt="Trello">
+                            <span>Trello</span>
+                        </div>
+                        <div class="category-tool">
+                            <img src="https://cdn.jsdelivr.net/npm/simple-icons@v6/icons/slack.svg" alt="Slack">
+                            <span>Slack</span>
+                        </div>
+                        <div class="category-tool">
+                            <img src="https://cdn.jsdelivr.net/npm/simple-icons@v6/icons/microsoftteams.svg" alt="Teams">
+                            <span>Teams</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Certifications -->
+            <div class="certifications">
+                <div class="cert-badge">
+                    <i class="fas fa-certificate"></i>
+                    <span>CKAD - Kubernetes Application Developer</span>
+                </div>
+                <div class="cert-badge">
+                    <i class="fas fa-certificate"></i>
+                    <span>Certified Jenkins Engineer</span>
+                </div>
+                <div class="cert-badge">
+                    <i class="fas fa-certificate"></i>
+                    <span>AWS Certified DevOps</span>
+                </div>
+                <div class="cert-badge">
+                    <i class="fas fa-certificate"></i>
+                    <span>ITIL Foundation</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Expérience -->
+    <section class="services">
+        <div class="container">
+            <h2 class="section-title">Expérience Sectorielle</h2>
+            <p class="section-subtitle">Expertise dans différents secteurs d'activité</p>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="company-logo">
+                        <i class="fas fa-university"></i>
+                    </div>
+                    <h3>Banque & Finance</h3>
+                    <p>Crédit Agricole, Natixis, CA-CIB<br>Environnements critiques, conformité</p>
+                    <div class="tech-logos">
+                        <img src="https://cdn.jsdelivr.net/npm/simple-icons@v6/icons/bmcsoftware.svg" alt="Control-M">
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/neo4j/neo4j-original.svg" alt="Neo4j">
+                        <img src="https://cdn.jsdelivr.net/npm/simple-icons@v6/icons/mq.svg" alt="MQSeries">
+                    </div>
+                </div>
+                
+                <div class="service-card">
+                    <div class="company-logo">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>Assurance</h3>
+                    <p>AXA, Groupama<br>Applications web, digitalisation</p>
+                    <div class="tech-logos">
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tomcat/tomcat-original.svg" alt="Tomcat">
+                        <img src="https://cdn.jsdelivr.net/npm/simple-icons@v6/icons/iis.svg" alt="IIS">
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/oracle/oracle-original.svg" alt="Oracle">
+                    </div>
+                </div>
+                
+                <div class="service-card">
+                    <div class="company-logo">
+                        <i class="fas fa-satellite-dish"></i>
+                    </div>
+                    <h3>Télécommunications</h3>
+                    <p>Orange, SFR, Bouygues<br>Big Data, architecture, conformité légale</p>
+                    <div class="tech-logos">
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/apache/apache-original.svg" alt="Apache">
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postgresql/postgresql-original.svg" alt="PostgreSQL">
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nginx/nginx-original.svg" alt="Nginx">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Contact -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <h2 class="section-title">Prêt à collaborer ?</h2>
+            <p class="section-subtitle">Discutons de votre projet DevOps</p>
+            <div class="contact-grid">
+                <div class="contact-info">
+                    <h3>Coordonnées</h3>
+                    <p><i class="fas fa-envelope"></i> m.elmallouli@outlook.com</p>
+                    <p><i class="fas fa-phone"></i> 06 32 58 35 01</p>
+                    <p><i class="fas fa-map-marker-alt"></i> Région Parisienne</p>
+                    <p><i class="fas fa-globe"></i> m.elmallouli.free.fr</p>
+                </div>
+                
+                <div class="contact-form">
+                    <h3>Un projet en tête ?</h3>
+                    <p>Audit, mise en place CI/CD, automatisation, formation équipe... missions courtes, 100% télétravail</p>
+                    <a href="contact.html" class="btn" style="width: 100%; margin-top: 20px;">
+                        <i class="fas fa-paper-plane"></i> Envoyer un message détaillé
+                    </a>
+                    
+                    <div style="margin-top: 30px; padding: 20px; background: var(--background-light); border-radius: var(--radius-lg);">
+                        <h4><i class="fas fa-bolt"></i> Réponse rapide garantie</h4>
+                        <p style="font-size: 0.9rem; margin-top: 10px; color: var(--text-gray);">
+                            <i class="fas fa-check"></i> Sous 48h<br>
+                            <i class="fas fa-check"></i> Premier appel gratuit<br>
+                            <i class="fas fa-check"></i> Devis personnalisé
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; <span id="current-year">2024</span> m.elmallouli.free.fr - Ingénieur DevOps Senior</p>
+            <p>Kubernetes | CI/CD | Cloud Native | Coordination</p>
+            <p class="footer-links">
+                <a href="index.html">Accueil</a> | 
+                <a href="cv.html">CV</a> | 
+                <a href="astuces.html">Astuces</a> | 
+                <a href="projets.html">Projets</a> |
+                <a href="contact.html">Contact</a>
+            </p>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="script.js"></script>
+    
+    
+    <script>
+        // Animation des logos
+        document.addEventListener('DOMContentLoaded', function() {
+            const toolItems = document.querySelectorAll('.tool-item, .category-tool');
+            toolItems.forEach((item, index) => {
+                item.style.opacity = '0';
+                item.style.transform = 'translateY(20px)';
+                
+                setTimeout(() => {
+                    item.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+                    item.style.opacity = '1';
+                    item.style.transform = 'translateY(0)';
+                }, 100 * index);
+            });
+            
+            // Logo animation
+            const logo = document.getElementById('main-logo');
+            const hexagon = document.getElementById('hexagon');
+            
+            if (logo && hexagon) {
+                logo.addEventListener('mouseenter', function() {
+                    hexagon.style.transform = 'rotate(15deg) scale(1.1)';
+                    hexagon.style.transition = 'transform 0.3s ease';
+                });
+                
+                logo.addEventListener('mouseleave', function() {
+                    hexagon.style.transform = 'rotate(0deg) scale(1)';
+                });
+                
+                // Animation pulsante
+                setInterval(() => {
+                    hexagon.classList.add('logo-pulse');
+                    setTimeout(() => {
+                        hexagon.classList.remove('logo-pulse');
+                        setTimeout(() => {
+                            hexagon.classList.add('logo-pulse');
+                        }, 100);
+                    }, 500);
+                }, 3000);
+            }
+        });
+    </script>
+</body>
+</html>

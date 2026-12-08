@@ -419,6 +419,11 @@
 }
 
 .terminal-body p {
+    white-space: normal;
+    word-break: break-word;
+}
+
+.terminal-body p:has(.t-output) {
     white-space: pre;
     overflow-x: auto;
 }

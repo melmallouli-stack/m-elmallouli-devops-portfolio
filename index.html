@@ -148,6 +148,17 @@
             color: var(--text-gray);
             font-weight: 500;
         }
+
+        .category-tool i {
+            font-size: 28px;
+            margin-bottom: 8px;
+            color: var(--text-gray);
+            transition: color var(--transition-base);
+        }
+
+        .category-tool:hover i {
+            color: white;
+        }
         
         /* Badges certifications */
         .certifications {
@@ -228,6 +239,17 @@
         
         .tech-logos img:hover {
             filter: grayscale(0%);
+            transform: scale(1.2);
+        }
+
+        .tech-logos i {
+            font-size: 28px;
+            color: var(--text-gray);
+            transition: all var(--transition-base);
+        }
+
+        .tech-logos i:hover {
+            color: var(--primary-color);
             transform: scale(1.2);
         }
         
@@ -449,7 +471,7 @@
                             <span>Jenkins</span>
                         </div>
                         <div class="category-tool">
-                            <img src="https://cdn.jsdelivr.net/npm/simple-icons@v6/icons/argoproj.svg" alt="ArgoCD">
+                            <img src="https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/argo.svg" alt="ArgoCD">
                             <span>Argo CD</span>
                         </div>
                         <div class="category-tool">
@@ -488,7 +510,7 @@
                             <span>Rancher</span>
                         </div>
                         <div class="category-tool">
-                            <img src="https://cdn.jsdelivr.net/npm/simple-icons@v6/icons/openshift.svg" alt="OpenShift">
+                            <img src="https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/redhatopenshift.svg" alt="OpenShift">
                             <span>OpenShift</span>
                         </div>
                         <div class="category-tool">
@@ -519,7 +541,7 @@
                             <span>Dynatrace</span>
                         </div>
                         <div class="category-tool">
-                            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/splunk/splunk-original.svg" alt="Splunk">
+                            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/splunk/splunk-original-wordmark.svg" alt="Splunk">
                             <span>Splunk</span>
                         </div>
                         <div class="category-tool">
@@ -542,7 +564,7 @@
                             <span>Confluence</span>
                         </div>
                         <div class="category-tool">
-                            <img src="https://cdn.jsdelivr.net/npm/simple-icons@v6/icons/servicenow.svg" alt="ServiceNow">
+                            <i class="fas fa-ticket" title="ServiceNow"></i>
                             <span>ServiceNow</span>
                         </div>
                         <div class="category-tool">
@@ -598,7 +620,7 @@
                     <div class="tech-logos">
                         <img src="https://cdn.jsdelivr.net/npm/simple-icons@v6/icons/bmcsoftware.svg" alt="Control-M">
                         <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/neo4j/neo4j-original.svg" alt="Neo4j">
-                        <img src="https://cdn.jsdelivr.net/npm/simple-icons@v6/icons/mq.svg" alt="MQSeries">
+                        <i class="fas fa-right-left" title="IBM MQ"></i>
                     </div>
                 </div>
                 
@@ -610,7 +632,7 @@
                     <p>AXA, Groupama<br>Applications web, digitalisation</p>
                     <div class="tech-logos">
                         <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tomcat/tomcat-original.svg" alt="Tomcat">
-                        <img src="https://cdn.jsdelivr.net/npm/simple-icons@v6/icons/iis.svg" alt="IIS">
+                        <i class="fab fa-microsoft" title="IIS"></i>
                         <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/oracle/oracle-original.svg" alt="Oracle">
                     </div>
                 </div>

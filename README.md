@@ -62,9 +62,27 @@ attributs `onclick`/`onsubmit`/`href="javascript:..."` remplacés par des
 de `script-src`. Comportement inchangé (vérifié : filtres, menu mobile,
 impression du CV, formulaire de contact).
 
-## Limitation connue restante
+## CSP style-src — corrigé
 
-`style-src` garde `'unsafe-inline'` : le site utilise encore des attributs
-`style="..."` inline dans le HTML (animations d'apparition au chargement,
-principalement). Les retirer impliquerait de déplacer ces styles vers des
-classes CSS pilotées en JS — un chantier plus large, pas fait ici.
+Chaque page avait un gros bloc `<style>` inline (2000 lignes au total sur les
+5 pages) plus une vingtaine d'attributs `style="..."` éparpillés dans le HTML
+(boîtes à dégradé des vignettes Astuces/Projets, dégradé SVG du logo, marges
+ponctuelles, un `<footer>` dupliqué masqué en `display:none`...).
+
+- Chaque bloc `<style>` déplacé vers un fichier externe par page
+  (`home.css`, `astuces.css`, `projets.css`, `cv.css`, `contact.css`),
+  chargé via `<link rel="stylesheet">`.
+- Les attributs `style="..."` remplacés par des classes utilitaires :
+  `.thumb-box`/`.thumb-grad-a`...`-g` pour les vignettes à dégradé
+  (mutualisées dans `style.css`, 7 dégradés distincts), `.logo-stop-start`/
+  `.logo-stop-end` pour le dégradé SVG du logo, et une classe dédiée par cas
+  ponctuel (`.hidden`, `.mb-15`, `.form-group-elevated`, etc.) dans le CSS de
+  la page concernée.
+- `.htaccess` : `style-src` ne contient plus `'unsafe-inline'`.
+- Vérifié en ligne sur les 5 pages : rendu visuel identique, 0 erreur
+  console, 0 attribut `style="..."` et 0 balise `<style>` restants.
+
+Les animations réglées en JavaScript (`element.style.opacity = '1'`, etc.)
+ne sont pas concernées par cette limitation : les navigateurs n'appliquent
+`style-src` qu'aux attributs `style="..."` écrits dans le HTML et aux
+balises `<style>`, pas aux propriétés changées dynamiquement en JS.

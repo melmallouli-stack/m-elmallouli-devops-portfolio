@@ -26,11 +26,29 @@ serait un jour hébergé sur une plateforme qui le supporte (Apache classique)
 ou migré vers un hébergeur qui accepte un fichier `_headers` équivalent
 (Netlify, Cloudflare Pages).
 
-## Limitations connues (reprises de l'audit du site d'origine)
+## Icônes de technologies — corrigé
 
-- Plusieurs icônes de technologies (Argo CD, Octopus Deploy, Helm, OpenShift,
-  ServiceNow, Oracle, NGINX) ne s'affichent pas : Font Awesome **Free**
-  6.4.0 ne couvre pas ces marques. Remplacer par des icônes
-  [simple-icons.org](https://simpleicons.org) réglerait le problème.
-- Un `<script>` inline et un attribut `onsubmit="..."` empêchent une
-  Content-Security-Policy stricte sans `'unsafe-inline'`.
+Plusieurs icônes de la page d'accueil (Argo CD, OpenShift, Splunk, ServiceNow,
+IBM MQ, IIS) s'affichaient comme des images cassées. Cause réelle (et non
+Font Awesome, comme supposé dans l'audit initial du site d'origine) : des URLs
+CDN pointant vers des fichiers qui n'existent pas ou plus sous ce nom.
+
+- **Argo CD, OpenShift, Splunk** : vraies icônes de marque disponibles, mais
+  sous un autre chemin — corrigées vers `simple-icons@latest/icons/argo.svg`,
+  `simple-icons@latest/icons/redhatopenshift.svg` et
+  `devicon/icons/splunk/splunk-original-wordmark.svg`.
+- **ServiceNow, IBM MQ, IIS** : aucun logo SVG libre n'existe pour ces trois
+  produits (ni simple-icons, ni devicon) — remplacés par une icône Font
+  Awesome sémantiquement proche (`fa-ticket`, `fa-right-left`,
+  `fa-brands fa-microsoft`), avec les règles CSS `.category-tool i` /
+  `.tech-logos i` ajoutées pour garder le même rendu (taille, grayscale au
+  repos, surbrillance au survol) que les icônes `<img>` existantes.
+- Vérifié : 0 image cassée sur les 5 pages du site (test `naturalWidth === 0`
+  sur chaque `<img>` après chargement).
+- Helm, Oracle et NGINX, soupçonnés cassés dans l'audit initial, se chargent
+  en réalité correctement (logos sombres qui se fondent dans le thème dark).
+
+## Limitation connue restante
+
+Un `<script>` inline et un attribut `onsubmit="..."` empêchent une
+Content-Security-Policy stricte sans `'unsafe-inline'`.

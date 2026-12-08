@@ -77,7 +77,7 @@
             <div class="hero-content">
                 <h1>Ingénieur <span class="highlight">DevOps</span> Senior</h1>
                 <p class="subtitle">15+ ans d'expérience en environnements critiques</p>
-                <p>Spécialiste CI/CD, Kubernetes, Cloud Native & Coordination d'équipes</p>
+                <p class="role-line">Spécialiste <span class="role-rotator" id="roleRotator">CI/CD</span></p>
                 <p class="availability-badge"><i class="fas fa-moon"></i> Missions courtes en freelance, disponible en soirée et le week-end</p>
                 
                 <div class="hero-buttons">
@@ -131,9 +131,47 @@
             </div>
             
             <div class="hero-image">
-                <!-- Remplacez par votre photo -->
-                <div class="avatar-placeholder">
-                    <i class="fas fa-user-tie"></i>
+                <div class="avatar-placeholder"></div>
+                <div class="terminal-mockup">
+                    <div class="terminal-header">
+                        <span class="t-dot t-dot-red"></span>
+                        <span class="t-dot t-dot-yellow"></span>
+                        <span class="t-dot t-dot-green"></span>
+                        <span class="terminal-title">mohamed@devops:~</span>
+                    </div>
+                    <div class="terminal-body">
+                        <p><span class="t-prompt">$</span> kubectl get pods -n production</p>
+                        <p class="t-output">NAME                    READY   STATUS    AGE</p>
+                        <p class="t-output">api-7d9f8b6c4d-x2k9p    1/1     Running   14d</p>
+                        <p class="t-output">worker-6c8d7f5b9-m3n1   1/1     Running   14d</p>
+                        <p><span class="t-prompt">$</span> terraform apply</p>
+                        <p class="t-success">Apply complete! Resources: 12 added, 0 changed, 0 destroyed.</p>
+                        <p><span class="t-prompt">$</span> <span class="t-cursor">&#9612;</span></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Statistiques clés -->
+    <section class="stats-strip">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <span class="stat-number" data-count="15">0</span><span class="stat-suffix">+</span>
+                    <span class="stat-label">Années d'expérience</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number" data-count="50">0</span><span class="stat-suffix">+</span>
+                    <span class="stat-label">Projets réalisés</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number" data-count="10">0</span><span class="stat-suffix">+</span>
+                    <span class="stat-label">Outils maîtrisés</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number" data-count="100">0</span><span class="stat-suffix">%</span>
+                    <span class="stat-label">Télétravail</span>
                 </div>
             </div>
         </div>
@@ -288,6 +326,41 @@
                 <div class="cert-badge">
                     <i class="fas fa-certificate"></i>
                     <span>ITIL Foundation</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Méthode de travail -->
+    <section class="process">
+        <div class="container">
+            <h2 class="section-title">Comment je travaille</h2>
+            <p class="section-subtitle">Une méthode claire, pensée pour des missions courtes et efficaces</p>
+
+            <div class="process-steps">
+                <div class="process-step">
+                    <div class="process-icon"><i class="fas fa-magnifying-glass"></i></div>
+                    <span class="process-number">01</span>
+                    <h3>Audit & Diagnostic</h3>
+                    <p>Analyse de l'existant, identification des points de friction (lead time, fréquence de déploiement, MTTR) et des risques.</p>
+                </div>
+                <div class="process-step">
+                    <div class="process-icon"><i class="fas fa-clipboard-list"></i></div>
+                    <span class="process-number">02</span>
+                    <h3>Plan d'action</h3>
+                    <p>Priorisation des chantiers par impact/effort, roadmap partagée avec l'équipe et critères de succès définis dès le départ.</p>
+                </div>
+                <div class="process-step">
+                    <div class="process-icon"><i class="fas fa-gears"></i></div>
+                    <span class="process-number">03</span>
+                    <h3>Implémentation</h3>
+                    <p>Mise en œuvre itérative, tests en environnement isolé avant production, documentation au fil de l'eau.</p>
+                </div>
+                <div class="process-step">
+                    <div class="process-icon"><i class="fas fa-people-arrows"></i></div>
+                    <span class="process-number">04</span>
+                    <h3>Transfert & Support</h3>
+                    <p>Formation de l'équipe, runbooks, passation complète pour une autonomie durable après la mission.</p>
                 </div>
             </div>
         </div>

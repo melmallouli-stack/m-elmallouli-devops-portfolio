@@ -774,3 +774,79 @@ footer p {
 .thumb-grad-e { background: linear-gradient(135deg, #f56565, #e53e3e); }
 .thumb-grad-f { background: linear-gradient(135deg, #0bc5ea, #00b5d8); }
 .thumb-grad-g { background: linear-gradient(135deg, #2c5282, #4299e1); }
+.thumb-grad-h { background: linear-gradient(135deg, #10b981, #047857); }
+.thumb-grad-i { background: linear-gradient(135deg, #64748b, #334155); }
+.thumb-grad-j { background: linear-gradient(135deg, #ec4899, #be185d); }
+
+/* ==========================================================================
+   Composants globaux ajoutés : navigation de scroll, modernisation
+   ========================================================================== */
+
+.scroll-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 3px;
+    width: 0%;
+    background: linear-gradient(90deg, var(--primary-color), var(--accent-color));
+    z-index: 2000;
+    transition: width 0.1s ease-out;
+    box-shadow: 0 0 8px rgba(96, 165, 250, 0.6);
+}
+
+.back-to-top {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    box-shadow: var(--shadow-lg);
+    border: none;
+    cursor: pointer;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(10px);
+    transition: all var(--transition-base);
+    z-index: 999;
+}
+
+.back-to-top.visible {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.back-to-top:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-xl), var(--glow-primary);
+}
+
+.navbar {
+    transition: background var(--transition-base), padding var(--transition-base), box-shadow var(--transition-base);
+}
+
+.navbar.scrolled {
+    background: rgba(10, 14, 23, 0.92);
+    padding: 10px 0;
+    box-shadow: var(--shadow-md);
+}
+
+body.modal-open {
+    overflow: hidden;
+}
+
+@media (max-width: 768px) {
+    .back-to-top {
+        width: 42px;
+        height: 42px;
+        bottom: 20px;
+        right: 20px;
+    }
+}

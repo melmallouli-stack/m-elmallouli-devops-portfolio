@@ -328,3 +328,267 @@
     margin-top: 10px;
     color: var(--text-gray);
 }
+
+/* ==========================================================================
+   Modernisation de la page d'accueil
+   ========================================================================== */
+
+/* Rotation du rôle sous le H1 */
+.role-line {
+    font-size: 1.2rem;
+    color: var(--text-dark);
+    font-weight: 500;
+    margin-bottom: 25px;
+}
+
+.role-rotator {
+    display: inline-block;
+    color: var(--primary-light);
+    font-weight: 600;
+    position: relative;
+}
+
+.role-rotator.fading {
+    animation: roleFade 0.4s ease;
+}
+
+@keyframes roleFade {
+    0% { opacity: 1; transform: translateY(0); }
+    50% { opacity: 0; transform: translateY(-6px); }
+    100% { opacity: 1; transform: translateY(0); }
+}
+
+/* Fond décoratif derrière le mockup terminal */
+.hero-image {
+    position: relative;
+}
+
+.hero-image .avatar-placeholder {
+    width: 320px;
+    height: 320px;
+    opacity: 0.5;
+    filter: blur(5px);
+}
+
+/* Mockup terminal façon fenêtre de commande */
+.terminal-mockup {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 100%;
+    max-width: 420px;
+    background: #0d1117;
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border-color);
+    box-shadow: var(--shadow-xl), var(--glow-primary);
+    overflow: hidden;
+    font-family: 'Courier New', monospace;
+}
+
+.terminal-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 16px;
+    background: #161b22;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.t-dot {
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+}
+
+.t-dot-red { background: #f87171; }
+.t-dot-yellow { background: #fbbf24; }
+.t-dot-green { background: #34d399; }
+
+.terminal-title {
+    margin-left: 10px;
+    font-size: 0.8rem;
+    color: var(--text-light);
+    font-family: 'Inter', sans-serif;
+}
+
+.terminal-body {
+    padding: 20px;
+    font-size: 0.85rem;
+    line-height: 1.9;
+}
+
+.terminal-body p {
+    white-space: pre;
+    overflow-x: auto;
+}
+
+.t-prompt {
+    color: var(--secondary-color);
+    font-weight: 700;
+    margin-right: 8px;
+}
+
+.t-output {
+    color: var(--text-light);
+}
+
+.t-success {
+    color: var(--success);
+}
+
+.t-cursor {
+    animation: cursorBlink 1s step-end infinite;
+    color: var(--primary-light);
+}
+
+@keyframes cursorBlink {
+    0%, 50% { opacity: 1; }
+    51%, 100% { opacity: 0; }
+}
+
+/* Bandeau de statistiques */
+.stats-strip {
+    padding: 50px 0;
+    border-top: 1px solid var(--border-color);
+    border-bottom: 1px solid var(--border-color);
+    background: rgba(255, 255, 255, 0.02);
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    text-align: center;
+}
+
+.stat-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.stat-number,
+.stat-suffix {
+    font-family: 'Poppins', sans-serif;
+    font-size: 2.8rem;
+    font-weight: 700;
+    background: linear-gradient(135deg, var(--primary-light), var(--accent-color));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.stat-label {
+    margin-top: 8px;
+    font-size: 0.95rem;
+    color: var(--text-gray);
+}
+
+/* Section méthode de travail */
+.process-steps {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 25px;
+    margin-top: 50px;
+    position: relative;
+}
+
+.process-step {
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-xl);
+    padding: 30px 25px;
+    text-align: center;
+    position: relative;
+    box-shadow: var(--shadow-lg);
+    transition: all var(--transition-base);
+}
+
+.process-step:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--shadow-xl), var(--glow-primary);
+    border-color: rgba(59, 130, 246, 0.3);
+}
+
+.process-icon {
+    width: 60px;
+    height: 60px;
+    margin: 0 auto 15px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 1.4rem;
+    box-shadow: var(--shadow-md);
+}
+
+.process-number {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 700;
+    font-size: 1.6rem;
+    color: var(--border-color);
+}
+
+.process-step h3 {
+    font-size: 1.15rem;
+    margin-bottom: 10px;
+    color: var(--text-dark);
+}
+
+.process-step p {
+    font-size: 0.9rem;
+    color: var(--text-gray);
+    line-height: 1.6;
+}
+
+@media (max-width: 992px) {
+    .terminal-mockup {
+        max-width: 340px;
+    }
+
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 30px;
+    }
+
+    .process-steps {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .hero-image .avatar-placeholder {
+        width: 240px;
+        height: 240px;
+    }
+
+    .terminal-mockup {
+        max-width: 90%;
+    }
+
+    .terminal-body {
+        font-size: 0.75rem;
+    }
+
+    .stat-number,
+    .stat-suffix {
+        font-size: 2.2rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .process-steps {
+        grid-template-columns: 1fr;
+    }
+
+    .stats-grid {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+}

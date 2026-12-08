@@ -95,6 +95,7 @@
                 <button class="filter-btn" data-filter="cicd">CI/CD</button>
                 <button class="filter-btn" data-filter="kubernetes">Kubernetes</button>
                 <button class="filter-btn" data-filter="tools">Outils</button>
+                <button class="filter-btn" data-filter="security">Sécurité</button>
                 <button class="filter-btn" data-filter="coordination">Coordination</button>
             </div>
 
@@ -112,12 +113,36 @@
                         <span class="astuce-category cicd">CI/CD</span>
                         <h3 class="astuce-title">Optimiser vos pipelines GitLab CI/CD</h3>
                         <p class="astuce-excerpt">
-                            Découvrez comment réduire le temps d'exécution de vos pipelines GitLab de 40% grâce au caching intelligent, 
+                            Découvrez comment réduire le temps d'exécution de vos pipelines GitLab grâce au caching intelligent,
                             aux jobs parallèles et à l'utilisation des runners dédiés.
                         </p>
                         <div class="astuce-meta">
                             <span class="astuce-date"><i class="far fa-calendar"></i> 15 Mars 2024</span>
+                            <span class="astuce-read-time"><i class="far fa-clock"></i> 4 min</span>
                         </div>
+                        <button class="astuce-read-more" type="button">Lire l'article <i class="fas fa-arrow-right"></i></button>
+                    </div>
+                    <div class="astuce-full hidden">
+                        <h4>Le constat</h4>
+                        <p>Un pipeline GitLab CI qui dépasse 15-20 minutes casse la boucle de feedback des développeurs. Les trois causes les plus fréquentes : aucune mise en cache des dépendances, des jobs exécutés en série alors qu'ils pourraient tourner en parallèle, et des runners génériques sous-dimensionnés.</p>
+                        <h4>Les leviers qui fonctionnent</h4>
+                        <ul>
+                            <li><strong>Cache des dépendances</strong> par clé basée sur le fichier de lock (<code>package-lock.json</code>, <code>poetry.lock</code>...) pour ne retélécharger qu'en cas de changement réel.</li>
+                            <li><strong>Graphe de dépendances explicite</strong> avec <code>needs:</code> pour que chaque job démarre dès que ses prérequis sont prêts, sans attendre la fin du stage entier.</li>
+                            <li><strong>Règles conditionnelles</strong> (<code>rules: changes:</code>) pour sauter les jobs dont les fichiers concernés n'ont pas bougé.</li>
+                            <li><strong>Runners dédiés et taggés</strong>, dimensionnés pour le type de charge (build Docker, tests lourds...) plutôt que des runners partagés génériques.</li>
+                        </ul>
+                        <pre><code>build:
+  stage: build
+  needs: []
+  cache:
+    key:
+      files: [package-lock.json]
+    paths: [node_modules/]
+  rules:
+    - changes: [src/**/*, package-lock.json]
+  tags: [docker-heavy]</code></pre>
+                        <div class="astuce-callout"><i class="fas fa-lightbulb"></i> <strong>À retenir :</strong> commencez par mesurer (durée par job dans l'onglet Pipelines) avant d'optimiser — la plupart des gains viennent de 2 ou 3 jobs qui dominent le temps total.</div>
                     </div>
                 </article>
 
@@ -132,12 +157,33 @@
                         <span class="astuce-category kubernetes">Kubernetes</span>
                         <h3 class="astuce-title">Best practices pour les déploiements K8s</h3>
                         <p class="astuce-excerpt">
-                            Configuration des ressources (requests/limits), utilisation des probes de santé, 
+                            Configuration des ressources (requests/limits), utilisation des probes de santé,
                             stratégies de rollout et gestion des secrets en environnement de production.
                         </p>
                         <div class="astuce-meta">
                             <span class="astuce-date"><i class="far fa-calendar"></i> 10 Mars 2024</span>
+                            <span class="astuce-read-time"><i class="far fa-clock"></i> 5 min</span>
                         </div>
+                        <button class="astuce-read-more" type="button">Lire l'article <i class="fas fa-arrow-right"></i></button>
+                    </div>
+                    <div class="astuce-full hidden">
+                        <h4>Les bases non négociables</h4>
+                        <ul>
+                            <li><strong>Requests/limits CPU & mémoire</strong> sur chaque conteneur : sans elles, un pod peut saturer un nœud et déclencher des évictions en cascade.</li>
+                            <li><strong>Probes de santé</strong> distinctes : <code>readinessProbe</code> (retire du service tant que l'appli n'est pas prête), <code>livenessProbe</code> (redémarre un conteneur bloqué) et <code>startupProbe</code> pour les démarrages lents.</li>
+                            <li><strong>PodDisruptionBudget</strong> pour garantir un nombre minimal de replicas disponibles pendant les maintenances de nœuds.</li>
+                            <li><strong>Rolling update maîtrisé</strong> via <code>maxSurge</code>/<code>maxUnavailable</code> adaptés à la criticité du service.</li>
+                        </ul>
+                        <h4>Secrets en production</h4>
+                        <p>Un <code>Secret</code> Kubernetes natif n'est que de l'encodage base64, pas du chiffrement. En environnement sensible (banque, assurance), on couple avec un gestionnaire externe (Vault, AWS Secrets Manager) via un opérateur de synchronisation.</p>
+                        <pre><code>readinessProbe:
+  httpGet: { path: /healthz, port: 8080 }
+  initialDelaySeconds: 5
+  periodSeconds: 10
+resources:
+  requests: { cpu: "250m", memory: "256Mi" }
+  limits:   { cpu: "500m", memory: "512Mi" }</code></pre>
+                        <div class="astuce-callout"><i class="fas fa-lightbulb"></i> <strong>À retenir :</strong> une probe de liveness mal réglée redémarre des pods sains sous charge — testez-la en conditions de montée en charge, pas seulement au repos.</div>
                     </div>
                 </article>
 
@@ -152,12 +198,29 @@
                         <span class="astuce-category devops">DevOps</span>
                         <h3 class="astuce-title">Migration Jira Data Center → Cloud</h3>
                         <p class="astuce-excerpt">
-                            Retour d'expérience complet sur la migration de Jira Data Center vers Jira Cloud : 
+                            Retour d'expérience complet sur la migration de Jira Data Center vers Jira Cloud :
                             planification, tests, migration des données et optimisation post-migration.
                         </p>
                         <div class="astuce-meta">
                             <span class="astuce-date"><i class="far fa-calendar"></i> 5 Mars 2024</span>
+                            <span class="astuce-read-time"><i class="far fa-clock"></i> 6 min</span>
                         </div>
+                        <button class="astuce-read-more" type="button">Lire l'article <i class="fas fa-arrow-right"></i></button>
+                    </div>
+                    <div class="astuce-full hidden">
+                        <h4>Phase 1 — Audit</h4>
+                        <p>Inventaire complet des projets, workflows, schémas de permissions, et surtout des plugins marketplace : c'est souvent le point bloquant, certains n'ayant pas d'équivalent Cloud.</p>
+                        <h4>Phase 2 — Migration blanche</h4>
+                        <ul>
+                            <li>Instance Cloud sandbox créée en parallèle, sans impacter la production.</li>
+                            <li>Migration test via l'assistant officiel (Jira Cloud Migration Assistant) pour chronométrer la durée réelle et détecter les incompatibilités tôt.</li>
+                            <li>Vérification des règles d'automatisation, des champs personnalisés et des liens entre projets.</li>
+                        </ul>
+                        <h4>Phase 3 — Bascule</h4>
+                        <p>Fenêtre de gel courte (souvent un week-end), communication claire aux utilisateurs sur l'indisponibilité, puis migration finale et contrôle croisé (nombre de tickets, statuts, pièces jointes).</p>
+                        <h4>Phase 4 — Post-migration</h4>
+                        <p>Formation rapide des équipes sur les différences d'interface, nettoyage des anciens plugins devenus inutiles, et suivi des tickets de support pendant 2 à 3 semaines.</p>
+                        <div class="astuce-callout"><i class="fas fa-lightbulb"></i> <strong>À retenir :</strong> la migration technique est rarement le vrai risque — c'est l'inventaire des plugins et des automatisations métier qui détermine si le projet tient dans les délais.</div>
                     </div>
                 </article>
 
@@ -169,15 +232,37 @@
                         </div>
                     </div>
                     <div class="astuce-content">
-                        <span class="astuce-category">Outils</span>
+                        <span class="astuce-category tools">Outils</span>
                         <h3 class="astuce-title">Automatisation avec Ansible AWX</h3>
                         <p class="astuce-excerpt">
-                            Création de playbooks réutilisables, gestion des inventaires dynamiques, 
+                            Création de playbooks réutilisables, gestion des inventaires dynamiques,
                             mise en place de workflows complexes et intégration avec GitLab.
                         </p>
                         <div class="astuce-meta">
                             <span class="astuce-date"><i class="far fa-calendar"></i> 28 Février 2024</span>
+                            <span class="astuce-read-time"><i class="far fa-clock"></i> 5 min</span>
                         </div>
+                        <button class="astuce-read-more" type="button">Lire l'article <i class="fas fa-arrow-right"></i></button>
+                    </div>
+                    <div class="astuce-full hidden">
+                        <h4>Pourquoi AWX plutôt que des playbooks lancés à la main</h4>
+                        <p>AWX ajoute ce qui manque à Ansible en ligne de commande : traçabilité des exécutions, RBAC par équipe, planification, et un point d'entrée unique pour déclencher des jobs depuis GitLab CI via webhook.</p>
+                        <h4>Points clés d'une mise en place propre</h4>
+                        <ul>
+                            <li><strong>Playbooks idempotents</strong> : un replay ne doit jamais casser un état déjà conforme (toujours préférer les modules déclaratifs aux <code>shell:</code>/<code>command:</code>).</li>
+                            <li><strong>Inventaire dynamique</strong> (plugin cloud ou CMDB interne) plutôt qu'un fichier statique qui dérive vite de la réalité.</li>
+                            <li><strong>Surveys</strong> pour paramétrer un job sans toucher au code (version à déployer, environnement cible...).</li>
+                            <li><strong>Ansible Vault</strong> pour chiffrer les secrets dans les playbooks versionnés en Git.</li>
+                        </ul>
+                        <pre><code># Déclenchement depuis GitLab CI
+deploy_prod:
+  stage: deploy
+  script:
+    - curl -s -f -H "Authorization: Bearer $AWX_TOKEN" \
+        -H "Content-Type: application/json" \
+        -X POST "$AWX_URL/api/v2/job_templates/42/launch/" \
+        -d "{\"extra_vars\": {\"version\": \"$CI_COMMIT_TAG\"}}"</code></pre>
+                        <div class="astuce-callout"><i class="fas fa-lightbulb"></i> <strong>À retenir :</strong> le RBAC d'AWX (Teams/Organizations) est ce qui permet de déléguer des déploiements à des équipes applicatives sans leur donner d'accès serveur direct.</div>
                     </div>
                 </article>
 
@@ -189,15 +274,29 @@
                         </div>
                     </div>
                     <div class="astuce-content">
-                        <span class="astuce-category">Coordination</span>
+                        <span class="astuce-category coordination">Coordination</span>
                         <h3 class="astuce-title">Accompagnement des équipes DevOps</h3>
                         <p class="astuce-excerpt">
-                            Méthodologie pour former et accompagner les équipes projets dans l'adoption des pratiques 
+                            Méthodologie pour former et accompagner les équipes projets dans l'adoption des pratiques
                             DevOps : ateliers pratiques, documentation vivante, support personnalisé.
                         </p>
                         <div class="astuce-meta">
                             <span class="astuce-date"><i class="far fa-calendar"></i> 20 Février 2024</span>
+                            <span class="astuce-read-time"><i class="far fa-clock"></i> 4 min</span>
                         </div>
+                        <button class="astuce-read-more" type="button">Lire l'article <i class="fas fa-arrow-right"></i></button>
+                    </div>
+                    <div class="astuce-full hidden">
+                        <h4>Diagnostiquer avant de former</h4>
+                        <p>Avant tout atelier, un diagnostic rapide des métriques DORA (fréquence de déploiement, lead time, taux d'échec des changements, MTTR) situe l'équipe et évite de former sur des sujets déjà maîtrisés.</p>
+                        <h4>Ce qui fait adopter les pratiques durablement</h4>
+                        <ul>
+                            <li><strong>Ateliers pratiques sur le vrai pipeline de l'équipe</strong>, pas sur un exemple générique — l'adoption est immédiate quand le gain est visible sur leur propre code.</li>
+                            <li><strong>Documentation vivante</strong> (runbooks versionnés avec le code, pas un wiki séparé qui se périme).</li>
+                            <li><strong>Un référent DevOps désigné dans l'équipe</strong> ("champion") pour relayer les bonnes pratiques après la fin de la mission.</li>
+                            <li><strong>Support en mode disponibilité</strong> (créneaux dédiés les premières semaines) plutôt qu'un transfert "big bang" en une seule session.</li>
+                        </ul>
+                        <div class="astuce-callout"><i class="fas fa-lightbulb"></i> <strong>À retenir :</strong> une équipe retient ce qu'elle a appliqué elle-même sur son propre pipeline — la démonstration seule ne suffit pas à changer les habitudes.</div>
                     </div>
                 </article>
 
@@ -212,12 +311,160 @@
                         <span class="astuce-category cicd">CI/CD</span>
                         <h3 class="astuce-title">Monitoring des pipelines avec ELK</h3>
                         <p class="astuce-excerpt">
-                            Configuration d'ELK Stack pour monitorer les performances des pipelines CI/CD, 
+                            Configuration d'ELK Stack pour monitorer les performances des pipelines CI/CD,
                             détection des anomalies et création de dashboards personnalisés.
                         </p>
                         <div class="astuce-meta">
                             <span class="astuce-date"><i class="far fa-calendar"></i> 15 Février 2024</span>
+                            <span class="astuce-read-time"><i class="far fa-clock"></i> 5 min</span>
                         </div>
+                        <button class="astuce-read-more" type="button">Lire l'article <i class="fas fa-arrow-right"></i></button>
+                    </div>
+                    <div class="astuce-full hidden">
+                        <h4>Pourquoi monitorer les pipelines eux-mêmes</h4>
+                        <p>Au-delà des logs applicatifs, suivre la santé du pipeline CI/CD (durée par job, taux d'échec, temps d'attente en file) permet de détecter une dérive avant qu'elle ne devienne un vrai problème de productivité pour toute l'équipe.</p>
+                        <h4>Mise en place</h4>
+                        <ul>
+                            <li><strong>Filebeat</strong> sur les runners pour expédier les logs de job vers Logstash.</li>
+                            <li><strong>Un index dédié</strong> aux métriques CI (durée, statut, stage, projet) séparé des logs applicatifs.</li>
+                            <li><strong>Dashboards Kibana</strong> : durée moyenne par stage, top 5 des jobs les plus lents, taux d'échec par projet sur 7 jours glissants.</li>
+                            <li><strong>Alerting</strong> (Watcher ou ElastAlert) si le taux d'échec d'un pipeline dépasse un seuil sur la journée.</li>
+                        </ul>
+                        <pre><code># filebeat.yml (extrait)
+filebeat.inputs:
+  - type: log
+    paths: [/var/log/gitlab-runner/*.log]
+    fields: { source: gitlab-ci }
+output.logstash:
+  hosts: ["logstash:5044"]</code></pre>
+                        <div class="astuce-callout"><i class="fas fa-lightbulb"></i> <strong>À retenir :</strong> un dashboard de durée par job révèle presque toujours 2-3 jobs qui expliquent 80% du temps total — c'est là qu'investir en premier.</div>
+                    </div>
+                </article>
+
+                <!-- Astuce 7 -->
+                <article class="astuce-card" data-category="security">
+                    <div class="astuce-image">
+                        <div class="thumb-box thumb-grad-h">
+                            <i class="fas fa-shield-halved thumb-icon"></i>
+                        </div>
+                    </div>
+                    <div class="astuce-content">
+                        <span class="astuce-category security">Sécurité</span>
+                        <h3 class="astuce-title">Sécuriser les secrets dans Kubernetes</h3>
+                        <p class="astuce-excerpt">
+                            Pourquoi un Secret Kubernetes natif ne suffit pas, et comment le coupler à un coffre-fort
+                            externe pour un flux GitOps sûr de bout en bout.
+                        </p>
+                        <div class="astuce-meta">
+                            <span class="astuce-date"><i class="far fa-calendar"></i> 2 Avril 2024</span>
+                            <span class="astuce-read-time"><i class="far fa-clock"></i> 5 min</span>
+                        </div>
+                        <button class="astuce-read-more" type="button">Lire l'article <i class="fas fa-arrow-right"></i></button>
+                    </div>
+                    <div class="astuce-full hidden">
+                        <h4>Le piège du Secret natif</h4>
+                        <p>Un objet <code>Secret</code> Kubernetes est seulement encodé en base64, pas chiffré. Stocké tel quel dans etcd ou pire, commité en clair dans un dépôt Git pour un flux GitOps, il devient lisible par quiconque a accès au cluster ou au repo.</p>
+                        <h4>Deux approches qui résolvent le problème GitOps</h4>
+                        <ul>
+                            <li><strong>Sealed Secrets</strong> (Bitnami) : un contrôleur dans le cluster détient une clé privée ; vous chiffrez le secret côté client avec la clé publique, le résultat (<code>SealedSecret</code>) est versionnable sans risque, seul le cluster peut le déchiffrer.</li>
+                            <li><strong>External Secrets Operator</strong> : le secret vit dans un coffre externe (Vault, AWS Secrets Manager, Azure Key Vault) et l'opérateur le synchronise en <code>Secret</code> Kubernetes à la volée — rien de sensible ne transite par Git.</li>
+                        </ul>
+                        <h4>Complément indispensable</h4>
+                        <p>Activer le chiffrement au repos d'etcd (<code>EncryptionConfiguration</code>) et limiter l'accès aux secrets par RBAC au strict périmètre nécessaire (pas de <code>get secrets</code> cluster-wide).</p>
+                        <pre><code>apiVersion: bitnami.com/v1alpha1
+kind: SealedSecret
+metadata:
+  name: db-credentials
+spec:
+  encryptedData:
+    password: AgBy8hCi...  # chiffré, safe à committer</code></pre>
+                        <div class="astuce-callout"><i class="fas fa-lightbulb"></i> <strong>À retenir :</strong> si un secret est déjà passé en clair dans l'historique Git, le chiffrer après coup ne suffit pas — il faut le faire tourner (rotation) car l'ancienne valeur reste lisible dans l'historique.</div>
+                    </div>
+                </article>
+
+                <!-- Astuce 8 -->
+                <article class="astuce-card" data-category="tools">
+                    <div class="astuce-image">
+                        <div class="thumb-box thumb-grad-i">
+                            <i class="fas fa-layer-group thumb-icon"></i>
+                        </div>
+                    </div>
+                    <div class="astuce-content">
+                        <span class="astuce-category tools">Outils</span>
+                        <h3 class="astuce-title">Gérer le state Terraform en équipe</h3>
+                        <p class="astuce-excerpt">
+                            Backend distant, verrouillage, isolation par environnement : les règles pour qu'un state
+                            Terraform partagé ne devienne pas une source d'incidents.
+                        </p>
+                        <div class="astuce-meta">
+                            <span class="astuce-date"><i class="far fa-calendar"></i> 18 Avril 2024</span>
+                            <span class="astuce-read-time"><i class="far fa-clock"></i> 5 min</span>
+                        </div>
+                        <button class="astuce-read-more" type="button">Lire l'article <i class="fas fa-arrow-right"></i></button>
+                    </div>
+                    <div class="astuce-full hidden">
+                        <h4>Le state local est une bombe à retardement en équipe</h4>
+                        <p>Dès que plus d'une personne applique du Terraform sur la même infrastructure, un fichier <code>terraform.tfstate</code> local ou committé en Git provoque tôt ou tard des écrasements concurrents et une dérive entre l'état réel et l'état connu.</p>
+                        <h4>Les fondamentaux</h4>
+                        <ul>
+                            <li><strong>Backend distant</strong> (S3+DynamoDB, Azure Storage, GCS) avec verrouillage (<em>locking</em>) pour empêcher deux <code>apply</code> simultanés.</li>
+                            <li><strong>Isolation par environnement</strong> : un state distinct par environnement (répertoire dédié ou workspace), jamais un state unique partagé entre dev et prod.</li>
+                            <li><strong>Plan en CI avant tout merge</strong> : le <code>terraform plan</code> s'exécute sur chaque merge request et son résultat est relu comme du code.</li>
+                            <li><strong>Garde-fous déclaratifs</strong> (OPA/Sentinel) pour bloquer un plan qui supprimerait une ressource critique par erreur.</li>
+                        </ul>
+                        <pre><code>terraform {
+  backend "s3" {
+    bucket         = "acme-tfstate-prod"
+    key            = "network/terraform.tfstate"
+    region         = "eu-west-1"
+    dynamodb_table = "tfstate-lock"
+    encrypt        = true
+  }
+}</code></pre>
+                        <div class="astuce-callout"><i class="fas fa-lightbulb"></i> <strong>À retenir :</strong> un <code>terraform import</code> ponctuel pour rattraper une ressource créée manuellement vaut mieux qu'un <code>apply</code> en urgence qui tente de "deviner" l'état réel.</div>
+                    </div>
+                </article>
+
+                <!-- Astuce 9 -->
+                <article class="astuce-card" data-category="kubernetes">
+                    <div class="astuce-image">
+                        <div class="thumb-box thumb-grad-j">
+                            <i class="fas fa-arrows-rotate thumb-icon"></i>
+                        </div>
+                    </div>
+                    <div class="astuce-content">
+                        <span class="astuce-category kubernetes">Kubernetes</span>
+                        <h3 class="astuce-title">Rollbacks sereins avec le déploiement progressif</h3>
+                        <p class="astuce-excerpt">
+                            Canary, analyse automatisée et rollback en un clic : comment le déploiement progressif
+                            réduit le stress des mises en production.
+                        </p>
+                        <div class="astuce-meta">
+                            <span class="astuce-date"><i class="far fa-calendar"></i> 30 Avril 2024</span>
+                            <span class="astuce-read-time"><i class="far fa-clock"></i> 6 min</span>
+                        </div>
+                        <button class="astuce-read-more" type="button">Lire l'article <i class="fas fa-arrow-right"></i></button>
+                    </div>
+                    <div class="astuce-full hidden">
+                        <h4>Le problème du "tout ou rien"</h4>
+                        <p>Un <code>Deployment</code> standard remplace les pods par vagues, mais bascule 100% du trafic vers la nouvelle version sans vérification automatique — si un bug n'apparaît que sous charge réelle, tous les utilisateurs l'encaissent avant qu'un humain ne réagisse.</p>
+                        <h4>Le déploiement progressif avec Argo Rollouts</h4>
+                        <ul>
+                            <li><strong>Canary</strong> : la nouvelle version ne reçoit d'abord que 5-10% du trafic réel.</li>
+                            <li><strong>Analyse automatisée</strong> : un <code>AnalysisTemplate</code> interroge Prometheus (taux d'erreur, latence p99) à chaque palier.</li>
+                            <li><strong>Promotion ou rollback automatique</strong> selon le résultat de l'analyse, sans attendre qu'un humain surveille un dashboard en direct.</li>
+                            <li><strong>Rollback quasi instantané</strong> : il suffit de router à nouveau 100% du trafic vers l'ancien ReplicaSet, toujours actif pendant la phase canary.</li>
+                        </ul>
+                        <pre><code>strategy:
+  canary:
+    steps:
+      - setWeight: 10
+      - pause: { duration: 5m }
+      - analysis:
+          templates: [{ templateName: error-rate-check }]
+      - setWeight: 50
+      - pause: { duration: 5m }</code></pre>
+                        <div class="astuce-callout"><i class="fas fa-lightbulb"></i> <strong>À retenir :</strong> le déploiement progressif ne remplace pas les tests — il rattrape ce que les tests ne peuvent pas reproduire : le comportement sous trafic de production réel.</div>
                     </div>
                 </article>
             </div>
@@ -232,6 +479,25 @@
             </section>
         </div>
     </main>
+
+    <!-- Modale de lecture d'un article -->
+    <div class="astuce-modal" id="astuceModal" aria-hidden="true">
+        <div class="astuce-modal-backdrop" data-close-modal></div>
+        <div class="astuce-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+            <button class="astuce-modal-close" type="button" data-close-modal aria-label="Fermer l'article">
+                <i class="fas fa-times"></i>
+            </button>
+            <div class="astuce-modal-header">
+                <span class="astuce-modal-category" id="modalCategory"></span>
+                <h2 id="modalTitle"></h2>
+                <div class="astuce-modal-meta">
+                    <span id="modalDate"></span>
+                    <span id="modalReadTime"></span>
+                </div>
+            </div>
+            <div class="astuce-modal-body" id="modalBody"></div>
+        </div>
+    </div>
 
     <!-- Footer -->
     <footer>

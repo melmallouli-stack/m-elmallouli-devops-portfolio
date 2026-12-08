@@ -41,10 +41,54 @@
                 card.style.opacity = '0';
                 card.style.transform = 'translateY(20px)';
                 card.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
-                
+
                 setTimeout(() => {
                     card.style.opacity = '1';
                     card.style.transform = 'translateY(0)';
                 }, 100 * index);
+            });
+
+            // Modale de lecture des articles
+            const modal = document.getElementById('astuceModal');
+            const modalBody = document.getElementById('modalBody');
+            const modalTitle = document.getElementById('modalTitle');
+            const modalCategory = document.getElementById('modalCategory');
+            const modalDate = document.getElementById('modalDate');
+            const modalReadTime = document.getElementById('modalReadTime');
+
+            function openAstuce(card) {
+                const categoryEl = card.querySelector('.astuce-category');
+                const dateEl = card.querySelector('.astuce-date');
+                const readTimeEl = card.querySelector('.astuce-read-time');
+                const fullEl = card.querySelector('.astuce-full');
+
+                modalTitle.textContent = card.querySelector('.astuce-title').textContent;
+                modalCategory.textContent = categoryEl.textContent;
+                modalCategory.className = 'astuce-modal-category ' + categoryEl.className.replace('astuce-category', '').trim();
+                modalDate.innerHTML = dateEl ? dateEl.innerHTML : '';
+                modalReadTime.innerHTML = readTimeEl ? readTimeEl.innerHTML : '';
+                modalBody.innerHTML = fullEl ? fullEl.innerHTML : '';
+
+                modal.classList.add('open');
+                modal.setAttribute('aria-hidden', 'false');
+                document.body.classList.add('modal-open');
+            }
+
+            function closeAstuce() {
+                modal.classList.remove('open');
+                modal.setAttribute('aria-hidden', 'true');
+                document.body.classList.remove('modal-open');
+            }
+
+            document.querySelectorAll('.astuce-read-more').forEach(btn => {
+                btn.addEventListener('click', () => openAstuce(btn.closest('.astuce-card')));
+            });
+
+            document.querySelectorAll('[data-close-modal]').forEach(el => {
+                el.addEventListener('click', closeAstuce);
+            });
+
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && modal.classList.contains('open')) closeAstuce();
             });
         });

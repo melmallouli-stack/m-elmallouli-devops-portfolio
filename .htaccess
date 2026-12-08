@@ -29,20 +29,14 @@
   # Politique de sécurité du contenu : n'autorise que les sources
   # réellement utilisées par le site (vérifié dans le code des 5 pages) :
   #   - cdnjs.cloudflare.com : Font Awesome (icônes)
-  #   - cdn.jsdelivr.net     : utilisé sur la page d'accueil
+  #   - cdn.jsdelivr.net     : logos de technologies (page d'accueil)
   #   - fonts.googleapis.com / fonts.gstatic.com : Google Fonts
-  # 'unsafe-inline' est nécessaire car le site utilise des <script> et un
-  # attribut onsubmit en inline (contact.html) ; voir note de durcissement
-  # plus bas si tu veux le retirer.
-  Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'self'; form-action 'self'"
+  # script-src n'a plus besoin de 'unsafe-inline' : tous les <script> inline
+  # et attributs onclick/onsubmit ont été déplacés dans des fichiers .js
+  # externes (home.js, astuces.js, projets.js, cv.js, contact.js).
+  # style-src garde 'unsafe-inline' : le site utilise encore des attributs
+  # style="..." inline dans le HTML (animations d'apparition notamment) ;
+  # les retirer est un chantier plus large, pas encore fait.
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'self'; form-action 'self'"
 
 </IfModule>
-
-# ==========================================================================
-# Note de durcissement (optionnel, à faire plus tard) :
-# Le <script> inline de la page d'accueil et le "onsubmit=" de contact.html
-# obligent à garder 'unsafe-inline' ci-dessus, ce qui affaiblit un peu la
-# CSP sur script-src. Pour la durcir complètement : déplacer ce code inline
-# dans script.js, remplacer onsubmit="..." par un addEventListener() dans
-# script.js, puis retirer 'unsafe-inline' de script-src.
-# ==========================================================================

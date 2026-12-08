@@ -48,7 +48,23 @@ CDN pointant vers des fichiers qui n'existent pas ou plus sous ce nom.
 - Helm, Oracle et NGINX, soupçonnés cassés dans l'audit initial, se chargent
   en réalité correctement (logos sombres qui se fondent dans le thème dark).
 
+## CSP script-src — corrigé
+
+Chaque page avait un `<script>` inline, et `cv.html` avait en plus un
+`onclick="window.print()"` et un `href="javascript:window.print()"`,
+`contact.html` un `onsubmit="..."` sur son formulaire — autant de choses
+qui obligent une CSP à garder `'unsafe-inline'` sur `script-src`.
+
+Tout ce code a été déplacé dans des fichiers externes par page
+(`home.js`, `astuces.js`, `projets.js`, `cv.js`, `contact.js`), les
+attributs `onclick`/`onsubmit`/`href="javascript:..."` remplacés par des
+`addEventListener()`, et le `.htaccess` retire désormais `'unsafe-inline'`
+de `script-src`. Comportement inchangé (vérifié : filtres, menu mobile,
+impression du CV, formulaire de contact).
+
 ## Limitation connue restante
 
-Un `<script>` inline et un attribut `onsubmit="..."` empêchent une
-Content-Security-Policy stricte sans `'unsafe-inline'`.
+`style-src` garde `'unsafe-inline'` : le site utilise encore des attributs
+`style="..."` inline dans le HTML (animations d'apparition au chargement,
+principalement). Les retirer impliquerait de déplacer ces styles vers des
+classes CSS pilotées en JS — un chantier plus large, pas fait ici.

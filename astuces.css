@@ -1,0 +1,276 @@
+/* Styles spécifiques à la page Astuces (anciennement <style> inline dans astuces.html) */
+        /* Page Astuces */
+        .astuces-page {
+            padding-top: 100px;
+            min-height: 100vh;
+        }
+        
+        .astuces-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px 60px;
+        }
+        
+        /* Hero Section Astuces */
+        .astuces-hero {
+            text-align: center;
+            margin-bottom: 50px;
+            padding: 40px 20px;
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+        }
+
+        .astuces-hero h1 {
+            font-size: 2.8rem;
+            margin-bottom: 15px;
+            background: linear-gradient(135deg, var(--primary-light), var(--accent-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .astuces-hero .subtitle {
+            font-size: 1.2rem;
+            color: var(--text-gray);
+            max-width: 700px;
+            margin: 0 auto 25px;
+            line-height: 1.6;
+        }
+        
+        .hero-tags {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 20px;
+        }
+        
+        .hero-tag {
+            background: rgba(59, 130, 246, 0.12);
+            color: var(--primary-light);
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            border: 1px solid rgba(59, 130, 246, 0.3);
+        }
+        
+        /* Filtres par catégorie */
+        .filters {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 40px;
+            padding: 20px;
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        .filter-btn {
+            padding: 10px 20px;
+            border: 2px solid var(--border-color);
+            background: transparent;
+            color: var(--text-gray);
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+
+        .filter-btn:hover,
+        .filter-btn.active {
+            background: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+        }
+        
+        /* Grille des astuces */
+        .astuces-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+        
+        .astuce-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.4);
+            transition: transform 0.3s, box-shadow 0.3s;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .astuce-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.5), var(--glow-primary);
+            border-color: rgba(59, 130, 246, 0.3);
+        }
+        
+        .astuce-image {
+            height: 200px;
+            overflow: hidden;
+        }
+        
+        .astuce-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+        
+        .astuce-card:hover .astuce-image img {
+            transform: scale(1.05);
+        }
+        
+        .astuce-content {
+            padding: 25px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .astuce-category {
+            display: inline-block;
+            padding: 6px 12px;
+            background: rgba(59, 130, 246, 0.12);
+            color: var(--primary-light);
+            border-radius: 15px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+            align-self: flex-start;
+        }
+
+        .astuce-category.devops {
+            background: rgba(20, 184, 166, 0.14);
+            color: #2dd4bf;
+        }
+
+        .astuce-category.cicd {
+            background: rgba(14, 165, 233, 0.14);
+            color: #38bdf8;
+        }
+
+        .astuce-category.kubernetes {
+            background: rgba(217, 119, 6, 0.16);
+            color: #fbbf24;
+        }
+
+        .astuce-title {
+            font-size: 1.3rem;
+            color: var(--text-dark);
+            margin-bottom: 12px;
+            line-height: 1.4;
+        }
+
+        .astuce-excerpt {
+            color: var(--text-gray);
+            line-height: 1.6;
+            margin-bottom: 20px;
+            flex-grow: 1;
+        }
+
+        .astuce-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 20px;
+            padding-top: 15px;
+            border-top: 1px solid var(--border-color);
+            font-size: 0.85rem;
+            color: var(--text-light);
+        }
+        
+        .astuce-date {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .astuces-cta {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            padding: 50px;
+            border-radius: 15px;
+            text-align: center;
+            margin-top: 60px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+        }
+
+        .astuces-cta h3 {
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            color: var(--text-dark);
+        }
+
+        .astuces-cta p {
+            color: var(--text-gray);
+            margin-bottom: 25px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .astuces-grid {
+                grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+                gap: 25px;
+            }
+
+            .astuces-cta {
+                padding: 40px 25px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .astuces-page {
+                padding-top: 80px;
+            }
+            
+            .astuces-hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .astuces-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            
+            .filters {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            
+            .filter-btn {
+                text-align: center;
+            }
+            
+            .astuce-card {
+                max-width: 500px;
+                margin: 0 auto;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .astuces-hero {
+                padding: 30px 15px;
+            }
+            
+            .astuces-hero h1 {
+                font-size: 1.8rem;
+            }
+            
+            .astuce-content {
+                padding: 20px;
+            }
+        }

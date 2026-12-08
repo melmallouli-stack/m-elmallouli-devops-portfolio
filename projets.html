@@ -14,382 +14,7 @@
     <!-- Google Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
     
-    <!-- Styles spécifiques à la page Projets -->
-    <style>
-        /* Page Projets */
-        .projets-page {
-            padding-top: 100px;
-            min-height: 100vh;
-        }
-        
-        .projets-container {
-            max-width: 1400px;
-            margin: 0 auto;
-            padding: 0 20px 60px;
-        }
-        
-        /* Hero Section Projets */
-        .projets-hero {
-            text-align: center;
-            margin-bottom: 50px;
-            padding: 50px 20px;
-            background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
-            color: white;
-            border-radius: 15px;
-            box-shadow: 0 15px 35px rgba(0,0,0,0.45);
-        }
-        
-        .projets-hero h1 {
-            font-size: 2.8rem;
-            margin-bottom: 15px;
-        }
-        
-        .projets-hero .subtitle {
-            font-size: 1.2rem;
-            opacity: 0.9;
-            max-width: 800px;
-            margin: 0 auto 25px;
-            line-height: 1.6;
-        }
-        
-        .stats {
-            display: flex;
-            justify-content: center;
-            flex-wrap: wrap;
-            gap: 40px;
-            margin-top: 40px;
-        }
-        
-        .stat-item {
-            text-align: center;
-        }
-        
-        .stat-number {
-            font-size: 2.5rem;
-            font-weight: 700;
-            display: block;
-            margin-bottom: 5px;
-        }
-        
-        .stat-label {
-            font-size: 0.9rem;
-            opacity: 0.8;
-        }
-        
-        /* Filtres projets */
-        .projet-filters {
-            display: flex;
-            justify-content: center;
-            flex-wrap: wrap;
-            gap: 15px;
-            margin-bottom: 50px;
-            padding: 25px;
-            background: var(--card-bg);
-            border-radius: 12px;
-            box-shadow: 0 5px 20px rgba(0,0,0,0.3);
-            border: 1px solid var(--border-color);
-        }
-
-        .projet-filter-btn {
-            padding: 12px 24px;
-            border: 2px solid var(--border-color);
-            background: transparent;
-            color: var(--text-gray);
-            border-radius: 25px;
-            cursor: pointer;
-            font-weight: 500;
-            transition: all 0.3s;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-        
-        .projet-filter-btn:hover,
-        .projet-filter-btn.active {
-            background: var(--primary-color);
-            color: white;
-            border-color: var(--primary-color);
-        }
-        
-        /* Grille des projets */
-        .projets-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(400px, 1fr));
-            gap: 35px;
-            margin-bottom: 60px;
-        }
-        
-        .projet-card {
-            background: var(--card-bg);
-            border-radius: 15px;
-            overflow: hidden;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.4);
-            border: 1px solid var(--border-color);
-            transition: all 0.3s ease;
-            height: 100%;
-            display: flex;
-            flex-direction: column;
-            position: relative;
-        }
-
-        .projet-card:hover {
-            transform: translateY(-10px);
-            box-shadow: 0 20px 40px rgba(0,0,0,0.5), var(--glow-primary);
-            border-color: rgba(59, 130, 246, 0.3);
-        }
-        
-        .projet-badge {
-            position: absolute;
-            top: 20px;
-            right: 20px;
-            padding: 8px 16px;
-            background: #38b2ac;
-            color: white;
-            border-radius: 20px;
-            font-size: 0.8rem;
-            font-weight: 600;
-            z-index: 2;
-        }
-        
-        .projet-badge.enterprise {
-            background: #2c5282;
-        }
-        
-        .projet-badge.migration {
-            background: #9f7aea;
-        }
-        
-        .projet-badge.platform {
-            background: #ed8936;
-        }
-        
-        .projet-image {
-            height: 250px;
-            overflow: hidden;
-            position: relative;
-        }
-        
-        .projet-image img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            transition: transform 0.5s;
-        }
-        
-        .projet-card:hover .projet-image img {
-            transform: scale(1.05);
-        }
-        
-        .projet-content {
-            padding: 30px;
-            flex-grow: 1;
-            display: flex;
-            flex-direction: column;
-        }
-        
-        .projet-title {
-            font-size: 1.4rem;
-            color: var(--text-dark);
-            margin-bottom: 15px;
-            line-height: 1.4;
-        }
-
-        .projet-description {
-            color: var(--text-gray);
-            line-height: 1.6;
-            margin-bottom: 20px;
-            flex-grow: 1;
-        }
-        
-        .projet-tech {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-            margin-bottom: 20px;
-        }
-        
-        .tech-tag {
-            background: rgba(59, 130, 246, 0.12);
-            color: var(--primary-light);
-            padding: 5px 12px;
-            border-radius: 15px;
-            font-size: 0.8rem;
-            font-weight: 500;
-            border: 1px solid rgba(59, 130, 246, 0.3);
-        }
-        
-        .projet-links {
-            display: flex;
-            gap: 15px;
-            margin-top: auto;
-        }
-        
-        .projet-link {
-            padding: 10px 20px;
-            border-radius: 8px;
-            text-decoration: none;
-            font-weight: 500;
-            transition: all 0.3s;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            font-size: 0.9rem;
-        }
-        
-        .projet-link.primary {
-            background: var(--primary-color);
-            color: white;
-        }
-
-        .projet-link.secondary {
-            background: rgba(255, 255, 255, 0.07);
-            color: var(--text-gray);
-        }
-
-        .projet-link:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 5px 15px rgba(0,0,0,0.35);
-        }
-
-        .projet-link.primary:hover {
-            background: var(--primary-dark);
-        }
-
-        .projet-link.secondary:hover {
-            background: rgba(255, 255, 255, 0.14);
-        }
-        
-        /* Section CTA */
-        .projet-cta {
-            background: var(--card-bg);
-            padding: 60px;
-            border-radius: 15px;
-            text-align: center;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.4);
-            border: 1px solid var(--border-color);
-            margin-top: 60px;
-        }
-
-        .projet-cta h3 {
-            font-size: 2rem;
-            color: var(--primary-light);
-            margin-bottom: 20px;
-        }
-
-        .projet-cta p {
-            color: var(--text-gray);
-            max-width: 700px;
-            margin: 0 auto 30px;
-            line-height: 1.6;
-        }
-        
-        .cta-buttons {
-            display: flex;
-            justify-content: center;
-            gap: 20px;
-            flex-wrap: wrap;
-        }
-        
-        /* Responsive */
-        @media (max-width: 1200px) {
-            .projets-grid {
-                grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
-                gap: 30px;
-            }
-        }
-        
-        @media (max-width: 992px) {
-            .projets-grid {
-                grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-                gap: 25px;
-            }
-            
-            .projet-cta {
-                padding: 40px 25px;
-            }
-            
-            .stats {
-                gap: 30px;
-            }
-            
-            .stat-number {
-                font-size: 2rem;
-            }
-        }
-        
-        @media (max-width: 768px) {
-            .projets-page {
-                padding-top: 80px;
-            }
-            
-            .projets-hero h1 {
-                font-size: 2.2rem;
-            }
-            
-            .projets-grid {
-                grid-template-columns: 1fr;
-                gap: 25px;
-                max-width: 500px;
-                margin-left: auto;
-                margin-right: auto;
-            }
-            
-            .projet-filters {
-                flex-direction: column;
-                align-items: stretch;
-                padding: 20px;
-            }
-            
-            .projet-filter-btn {
-                text-align: center;
-                justify-content: center;
-            }
-            
-            .projet-content {
-                padding: 25px;
-            }
-            
-            .projet-links {
-                flex-direction: column;
-            }
-            
-            .projet-link {
-                text-align: center;
-                justify-content: center;
-            }
-            
-            .cta-buttons {
-                flex-direction: column;
-                align-items: center;
-            }
-        }
-        
-        @media (max-width: 480px) {
-            .projets-hero {
-                padding: 40px 15px;
-            }
-            
-            .projets-hero h1 {
-                font-size: 1.8rem;
-            }
-            
-            .projet-hero .subtitle {
-                font-size: 1rem;
-            }
-            
-            .projet-cta h3 {
-                font-size: 1.6rem;
-            }
-            
-            .stats {
-                gap: 20px;
-            }
-            
-            .stat-number {
-                font-size: 1.8rem;
-            }
-        }
-    </style>
+    <link rel="stylesheet" href="projets.css">
 </head>
 <body>
     <!-- Navigation -->
@@ -399,8 +24,8 @@
                 <svg class="logo-svg" id="main-logo" viewBox="0 0 250 40">
                     <defs>
                         <linearGradient id="logoGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-                            <stop offset="0%" style="stop-color:#2563eb;stop-opacity:1" />
-                            <stop offset="100%" style="stop-color:#8b5cf6;stop-opacity:1" />
+                            <stop offset="0%" class="logo-stop-start" />
+                            <stop offset="100%" class="logo-stop-end" />
                         </linearGradient>
                         <filter id="logoGlow">
                             <feGaussianBlur stdDeviation="1" result="blur"/>
@@ -499,8 +124,8 @@
                     <div class="projet-badge platform">Plateforme</div>
                     <div class="projet-image">
                         <!-- Image de remplacement -->
-                        <div style="background: linear-gradient(135deg, #2c5282, #4299e1); height: 100%; display: flex; align-items: center; justify-content: center; color: white;">
-                            <i class="fas fa-project-diagram" style="font-size: 4rem;"></i>
+                        <div class="thumb-box thumb-grad-g">
+                            <i class="fas fa-project-diagram thumb-icon"></i>
                         </div>
                     </div>
                     <div class="projet-content">
@@ -532,8 +157,8 @@
                 <article class="projet-card" data-category="migration">
                     <div class="projet-badge migration">Migration Cloud</div>
                     <div class="projet-image">
-                        <div style="background: linear-gradient(135deg, #9f7aea, #805ad5); height: 100%; display: flex; align-items: center; justify-content: center; color: white;">
-                            <i class="fab fa-atlassian" style="font-size: 4rem;"></i>
+                        <div class="thumb-box thumb-grad-d">
+                            <i class="fab fa-atlassian thumb-icon"></i>
                         </div>
                     </div>
                     <div class="projet-content">
@@ -563,8 +188,8 @@
                 <article class="projet-card" data-category="automation cicd">
                     <div class="projet-badge enterprise">Entreprise</div>
                     <div class="projet-image">
-                        <div style="background: linear-gradient(135deg, #ed8936, #dd6b20); height: 100%; display: flex; align-items: center; justify-content: center; color: white;">
-                            <i class="fas fa-network-wired" style="font-size: 4rem;"></i>
+                        <div class="thumb-box thumb-grad-c">
+                            <i class="fas fa-network-wired thumb-icon"></i>
                         </div>
                     </div>
                     <div class="projet-content">
@@ -595,8 +220,8 @@
                 <article class="projet-card" data-category="cicd automation">
                     <div class="projet-badge enterprise">Finance</div>
                     <div class="projet-image">
-                        <div style="background: linear-gradient(135deg, #38b2ac, #319795); height: 100%; display: flex; align-items: center; justify-content: center; color: white;">
-                            <i class="fas fa-chart-line" style="font-size: 4rem;"></i>
+                        <div class="thumb-box thumb-grad-b">
+                            <i class="fas fa-chart-line thumb-icon"></i>
                         </div>
                     </div>
                     <div class="projet-content">
@@ -627,8 +252,8 @@
                 <article class="projet-card" data-category="platform">
                     <div class="projet-badge enterprise">Télécoms</div>
                     <div class="projet-image">
-                        <div style="background: linear-gradient(135deg, #f56565, #e53e3e); height: 100%; display: flex; align-items: center; justify-content: center; color: white;">
-                            <i class="fas fa-database" style="font-size: 4rem;"></i>
+                        <div class="thumb-box thumb-grad-e">
+                            <i class="fas fa-database thumb-icon"></i>
                         </div>
                     </div>
                     <div class="projet-content">
@@ -658,8 +283,8 @@
                 <article class="projet-card" data-category="automation">
                     <div class="projet-badge enterprise">Assurance</div>
                     <div class="projet-image">
-                        <div style="background: linear-gradient(135deg, #0bc5ea, #00b5d8); height: 100%; display: flex; align-items: center; justify-content: center; color: white;">
-                            <i class="fas fa-laptop-code" style="font-size: 4rem;"></i>
+                        <div class="thumb-box thumb-grad-f">
+                            <i class="fas fa-laptop-code thumb-icon"></i>
                         </div>
                     </div>
                     <div class="projet-content">

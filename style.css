@@ -735,3 +735,42 @@ footer p {
         transform: rotate(360deg);
     }
 }
+
+/* ==========================================================================
+   Classes utilitaires (remplacent d'anciens attributs style="..." inline,
+   pour permettre une CSP stricte sans 'unsafe-inline' sur style-src)
+   ========================================================================== */
+
+.hidden {
+    display: none;
+}
+
+.logo-stop-start {
+    stop-color: #2563eb;
+    stop-opacity: 1;
+}
+
+.logo-stop-end {
+    stop-color: #8b5cf6;
+    stop-opacity: 1;
+}
+
+.thumb-box {
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+}
+
+.thumb-icon {
+    font-size: 4rem;
+}
+
+.thumb-grad-a { background: linear-gradient(135deg, #4299e1, #0bc5ea); }
+.thumb-grad-b { background: linear-gradient(135deg, #38b2ac, #319795); }
+.thumb-grad-c { background: linear-gradient(135deg, #ed8936, #dd6b20); }
+.thumb-grad-d { background: linear-gradient(135deg, #9f7aea, #805ad5); }
+.thumb-grad-e { background: linear-gradient(135deg, #f56565, #e53e3e); }
+.thumb-grad-f { background: linear-gradient(135deg, #0bc5ea, #00b5d8); }
+.thumb-grad-g { background: linear-gradient(135deg, #2c5282, #4299e1); }

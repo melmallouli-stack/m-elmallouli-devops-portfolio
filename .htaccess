@@ -31,12 +31,15 @@
   #   - cdnjs.cloudflare.com : Font Awesome (icônes)
   #   - cdn.jsdelivr.net     : logos de technologies (page d'accueil)
   #   - fonts.googleapis.com / fonts.gstatic.com : Google Fonts
+  #   - *.workers.dev        : Worker Cloudflare du widget de chat (voir
+  #     cloudflare-worker/) ; remplacer par le domaine exact une fois le
+  #     Worker déployé si on veut restreindre plus précisément.
   # script-src et style-src n'ont plus besoin de 'unsafe-inline' : tous les
   # <script>/<style> inline et attributs onclick/onsubmit/style="..." ont
   # été déplacés dans des fichiers .js/.css externes par page (home.*,
   # astuces.*, projets.*, cv.*, contact.*). Les animations encore réglées
   # en JS (element.style.opacity = ...) ne sont pas concernées : seuls les
   # attributs style="..." écrits dans le HTML et les balises <style> le sont.
-  Header always set Content-Security-Policy "default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; style-src 'self' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'self'; form-action 'self'"
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; style-src 'self' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com; img-src 'self' data:; connect-src 'self' https://*.workers.dev; object-src 'none'; base-uri 'self'; frame-ancestors 'self'; form-action 'self'"
 
 </IfModule>

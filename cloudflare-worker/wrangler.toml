@@ -1,0 +1,18 @@
+name = "mohamed-portfolio-chat"
+main = "src/worker.js"
+compatibility_date = "2026-12-01"
+
+# Autorise uniquement le site GitHub Pages à appeler ce Worker (CORS).
+# Si un domaine personnalisé est ajouté un jour, l'ajouter ici aussi.
+[vars]
+ALLOWED_ORIGIN = "https://melmallouli-stack.github.io"
+
+# Namespace KV pour la limitation de débit par IP (anti-abus / anti-dérive de coût).
+# Remplacer "REPLACE_WITH_YOUR_KV_NAMESPACE_ID" par l'ID renvoyé par :
+#   wrangler kv namespace create CHAT_RATE_LIMIT
+kv_namespaces = [
+  { binding = "CHAT_RATE_LIMIT", id = "REPLACE_WITH_YOUR_KV_NAMESPACE_ID" }
+]
+
+# Le secret ANTHROPIC_API_KEY ne va jamais dans ce fichier.
+# Il se configure avec : wrangler secret put ANTHROPIC_API_KEY

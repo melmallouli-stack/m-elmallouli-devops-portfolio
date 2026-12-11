@@ -124,3 +124,26 @@ contenu technique réel derrière le texte d'accroche.
 - Temps de lecture affiché par carte (`.astuce-read-time`).
 - Vérifié en ligne : filtres, ouverture/fermeture de la modale (clic sur le
   fond, bouton de fermeture, touche Échap), 0 erreur console.
+
+## Assistant IA (widget de chat)
+
+- Bouton flottant en bas à gauche (`.chat-widget`, ajouté par `script.js`
+  sur les 5 pages), ouvrant un panneau de discussion avec suggestions
+  rapides (compétences, disponibilité, contact) et historique de la
+  conversation en mémoire (non persisté).
+- Backend : un **Worker Cloudflare** séparé (dossier `cloudflare-worker/`,
+  non servi par GitHub Pages) qui proxy les appels vers l'API Claude
+  (Anthropic). Le site statique n'embarque jamais de clé API — elle vit
+  uniquement comme secret côté Worker (`wrangler secret put`).
+- Le Worker impose : origine autorisée (CORS limité à
+  `melmallouli-stack.github.io`), limitation de débit par IP via Cloudflare
+  KV (20 messages / 10 min), longueur de message plafonnée, et un prompt
+  système qui restreint l'assistant au profil/contact de Mohamed (pas de
+  support technique générique, refus poli de toute tentative de détournement
+  de rôle).
+- Avant mise en service : déployer le Worker (voir
+  `cloudflare-worker/README.md`) puis remplacer `CHAT_API_URL` dans
+  `script.js` par l'URL réelle obtenue après `wrangler deploy`.
+- `.htaccess` (référence pour free.fr) mis à jour : `connect-src` autorise
+  `https://*.workers.dev` pour ne pas bloquer les appels du widget si la CSP
+  y est un jour active.

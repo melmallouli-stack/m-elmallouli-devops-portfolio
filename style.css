@@ -612,6 +612,22 @@ footer p {
     margin-bottom: 15px;
 }
 
+a.site-url {
+    color: var(--primary-light);
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+    overflow-wrap: anywhere;
+}
+
+a.site-url:hover {
+    color: var(--accent-color);
+}
+
+a.site-url:focus-visible {
+    outline: 2px solid var(--primary-color);
+    outline-offset: 3px;
+}
+
 .footer-links {
     display: flex;
     justify-content: center;

@@ -7,10 +7,10 @@
             gap: 15px;
             margin: 30px 0;
             padding: 20px;
-            background: rgba(255, 255, 255, 0.03);
+            background: var(--surface-subtle);
             backdrop-filter: blur(10px);
             border-radius: var(--radius-lg);
-            border: 1px solid rgba(255, 255, 255, 0.08);
+            border: 1px solid var(--surface-border);
         }
         
         .tool-item {
@@ -67,7 +67,7 @@
         }
         
         .tool-category {
-            background: linear-gradient(145deg, rgba(24, 33, 54, 0.96), rgba(18, 24, 38, 0.98));
+            background: var(--card-bg);
             border-radius: var(--radius-xl);
             padding: 30px;
             box-shadow: var(--shadow-lg);
@@ -115,7 +115,7 @@
             height: 82px;
             overflow: hidden;
             padding: 12px;
-            background: linear-gradient(145deg, rgba(30, 41, 66, 0.96), rgba(20, 28, 45, 0.98));
+            background: var(--bg-elevated);
             border-radius: var(--radius-md);
             transition: all var(--transition-base);
             border: 1px solid var(--border-color);
@@ -479,7 +479,7 @@
     padding: 50px 0;
     border-top: 1px solid var(--border-color);
     border-bottom: 1px solid var(--border-color);
-    background: rgba(255, 255, 255, 0.02);
+    background: var(--surface-subtle);
 }
 
 .stats-grid {

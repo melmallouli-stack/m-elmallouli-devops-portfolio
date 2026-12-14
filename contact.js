@@ -39,11 +39,11 @@ document.addEventListener('DOMContentLoaded', function() {
                 'training': 'Demande de formation/coaching',
                 'technical': 'Question technique',
                 'other': 'Autre demande'
-            }[subject] || 'Contact depuis m.elmallouli.free.fr';
+            }[subject] || 'Contact depuis https://melmallouli-stack.github.io/m-elmallouli-devops-portfolio/index.html';
 
             const body = `Bonjour Mohamed,
 
-Je vous contacte via votre site web m.elmallouli.free.fr :
+Je vous contacte via votre site web https://melmallouli-stack.github.io/m-elmallouli-devops-portfolio/index.html :
 
 Nom : ${name}
 Email : ${email}

@@ -130,6 +130,29 @@
         .astuce-card:hover .astuce-image img {
             transform: scale(1.05);
         }
+
+        .astuce-figure {
+            margin: 0 0 24px;
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            overflow: hidden;
+            background: var(--card-bg);
+        }
+
+        .astuce-figure img {
+            display: block;
+            width: 100%;
+            max-height: 420px;
+            object-fit: contain;
+            background: #fff;
+        }
+
+        .astuce-figure figcaption {
+            padding: 12px 14px;
+            color: var(--text-gray);
+            font-size: 0.88rem;
+            line-height: 1.5;
+        }
         
         .astuce-content {
             padding: 25px;

@@ -108,10 +108,7 @@
                 <!-- Astuce 1 -->
                 <article class="astuce-card" data-category="cicd">
                     <div class="astuce-image">
-                        <!-- Image de remplacement - à remplacer par vos images -->
-                        <div class="thumb-box thumb-grad-a">
-                            <i class="fas fa-code-branch thumb-icon"></i>
-                        </div>
+                        <img src="documentation/image/astuce-cicd-pipeline.jpeg" alt="Illustration des commandes et du fonctionnement d'un pipeline CI/CD" loading="lazy">
                     </div>
                     <div class="astuce-content">
                         <span class="astuce-category cicd">CI/CD</span>
@@ -127,6 +124,10 @@
                         <button class="astuce-read-more" type="button">Lire l'article <i class="fas fa-arrow-right"></i></button>
                     </div>
                     <div class="astuce-full hidden">
+                        <figure class="astuce-figure">
+                            <img src="documentation/image/astuce-cicd-pipeline.jpeg" alt="Illustration des commandes et du fonctionnement d'un pipeline CI/CD">
+                            <figcaption>Repérage du débit de livraison : identifier les commandes, les dépendances et les goulots d'étranglement du pipeline.</figcaption>
+                        </figure>
                         <h4>Le constat</h4>
                         <p>Un pipeline GitLab CI qui dépasse 15-20 minutes casse la boucle de feedback des développeurs. Les trois causes les plus fréquentes : aucune mise en cache des dépendances, des jobs exécutés en série alors qu'ils pourraient tourner en parallèle, et des runners génériques sous-dimensionnés.</p>
                         <h4>Les leviers qui fonctionnent</h4>
@@ -153,9 +154,7 @@
                 <!-- Astuce 2 -->
                 <article class="astuce-card" data-category="kubernetes">
                     <div class="astuce-image">
-                        <div class="thumb-box thumb-grad-b">
-                            <i class="fas fa-ship thumb-icon"></i>
-                        </div>
+                        <img src="documentation/image/astuce-kubernetes-port.gif" alt="Illustration métaphorique de Kubernetes comme port maritime" loading="lazy">
                     </div>
                     <div class="astuce-content">
                         <span class="astuce-category kubernetes">Kubernetes</span>
@@ -171,6 +170,10 @@
                         <button class="astuce-read-more" type="button">Lire l'article <i class="fas fa-arrow-right"></i></button>
                     </div>
                     <div class="astuce-full hidden">
+                        <figure class="astuce-figure">
+                            <img src="documentation/image/astuce-kubernetes-port.gif" alt="Illustration métaphorique de Kubernetes comme port maritime">
+                            <figcaption>Kubernetes orchestre les charges comme un port gère les conteneurs : API, scheduler, pods, nœuds et self-healing.</figcaption>
+                        </figure>
                         <h4>Les bases non négociables</h4>
                         <ul>
                             <li><strong>Requests/limits CPU & mémoire</strong> sur chaque conteneur : sans elles, un pod peut saturer un nœud et déclencher des évictions en cascade.</li>
@@ -194,9 +197,7 @@ resources:
                 <!-- Astuce 3 -->
                 <article class="astuce-card" data-category="devops">
                     <div class="astuce-image">
-                        <div class="thumb-box thumb-grad-c">
-                            <i class="fas fa-cogs thumb-icon"></i>
-                        </div>
+                        <img src="documentation/image/astuce-migration-cloud.gif" alt="Illustration comparative entre cloud architecte et architecte IA" loading="lazy">
                     </div>
                     <div class="astuce-content">
                         <span class="astuce-category devops">DevOps</span>
@@ -212,6 +213,10 @@ resources:
                         <button class="astuce-read-more" type="button">Lire l'article <i class="fas fa-arrow-right"></i></button>
                     </div>
                     <div class="astuce-full hidden">
+                        <figure class="astuce-figure">
+                            <img src="documentation/image/astuce-migration-cloud.gif" alt="Illustration comparative entre cloud architecte et architecte IA">
+                            <figcaption>Une migration Cloud doit couvrir les compétences, les outils, la gouvernance et les critères de reprise.</figcaption>
+                        </figure>
                         <h4>Phase 1 — Audit</h4>
                         <p>Inventaire complet des projets, workflows, schémas de permissions, et surtout des plugins marketplace : c'est souvent le point bloquant, certains n'ayant pas d'équivalent Cloud.</p>
                         <h4>Phase 2 — Migration blanche</h4>
@@ -231,9 +236,7 @@ resources:
                 <!-- Astuce 4 -->
                 <article class="astuce-card" data-category="tools">
                     <div class="astuce-image">
-                        <div class="thumb-box thumb-grad-d">
-                            <i class="fas fa-tasks thumb-icon"></i>
-                        </div>
+                        <img src="documentation/image/astuce-awx.gif" alt="Illustration technique des automatismes associés à AWX" loading="lazy">
                     </div>
                     <div class="astuce-content">
                         <span class="astuce-category tools">Outils</span>
@@ -249,6 +252,10 @@ resources:
                         <button class="astuce-read-more" type="button">Lire l'article <i class="fas fa-arrow-right"></i></button>
                     </div>
                     <div class="astuce-full hidden">
+                        <figure class="astuce-figure">
+                            <img src="documentation/image/astuce-awx.gif" alt="Illustration technique des automatismes associés à AWX">
+                            <figcaption>Automatiser consiste à documenter les règles, encadrer les accès et rendre chaque exécution répétable.</figcaption>
+                        </figure>
                         <h4>Pourquoi AWX plutôt que des playbooks lancés à la main</h4>
                         <p>AWX ajoute ce qui manque à Ansible en ligne de commande : traçabilité des exécutions, RBAC par équipe, planification, et un point d'entrée unique pour déclencher des jobs depuis GitLab CI via webhook.</p>
                         <h4>Points clés d'une mise en place propre</h4>
@@ -273,9 +280,7 @@ deploy_prod:
                 <!-- Astuce 5 -->
                 <article class="astuce-card" data-category="coordination">
                     <div class="astuce-image">
-                        <div class="thumb-box thumb-grad-e">
-                            <i class="fas fa-users thumb-icon"></i>
-                        </div>
+                        <img src="documentation/image/astuce-accompagnement.jpeg" alt="Illustration de l'évolution des certifications et des compétences" loading="lazy">
                     </div>
                     <div class="astuce-content">
                         <span class="astuce-category coordination">Coordination</span>
@@ -291,6 +296,10 @@ deploy_prod:
                         <button class="astuce-read-more" type="button">Lire l'article <i class="fas fa-arrow-right"></i></button>
                     </div>
                     <div class="astuce-full hidden">
+                        <figure class="astuce-figure">
+                            <img src="documentation/image/astuce-accompagnement.jpeg" alt="Illustration de l'évolution des certifications et des compétences">
+                            <figcaption>Les compétences doivent évoluer avec les pratiques : la formation reste utile si elle s'appuie sur des usages réels.</figcaption>
+                        </figure>
                         <h4>Diagnostiquer avant de former</h4>
                         <p>Avant tout atelier, un diagnostic rapide des métriques DORA (fréquence de déploiement, lead time, taux d'échec des changements, MTTR) situe l'équipe et évite de former sur des sujets déjà maîtrisés.</p>
                         <h4>Ce qui fait adopter les pratiques durablement</h4>
@@ -307,9 +316,7 @@ deploy_prod:
                 <!-- Astuce 6 -->
                 <article class="astuce-card" data-category="cicd">
                     <div class="astuce-image">
-                        <div class="thumb-box thumb-grad-f">
-                            <i class="fas fa-tachometer-alt thumb-icon"></i>
-                        </div>
+                        <img src="documentation/image/astuce-monitoring-pipelines.gif" alt="Illustration d'un tableau de monitoring industriel" loading="lazy">
                     </div>
                     <div class="astuce-content">
                         <span class="astuce-category cicd">CI/CD</span>
@@ -325,6 +332,10 @@ deploy_prod:
                         <button class="astuce-read-more" type="button">Lire l'article <i class="fas fa-arrow-right"></i></button>
                     </div>
                     <div class="astuce-full hidden">
+                        <figure class="astuce-figure">
+                            <img src="documentation/image/astuce-monitoring-pipelines.gif" alt="Illustration d'un tableau de monitoring industriel">
+                            <figcaption>Un monitoring utile rassemble disponibilité, erreurs, tendances et alertes au même endroit.</figcaption>
+                        </figure>
                         <h4>Pourquoi monitorer les pipelines eux-mêmes</h4>
                         <p>Au-delà des logs applicatifs, suivre la santé du pipeline CI/CD (durée par job, taux d'échec, temps d'attente en file) permet de détecter une dérive avant qu'elle ne devienne un vrai problème de productivité pour toute l'équipe.</p>
                         <h4>Mise en place</h4>
@@ -348,9 +359,7 @@ output.logstash:
                 <!-- Astuce 7 -->
                 <article class="astuce-card" data-category="security">
                     <div class="astuce-image">
-                        <div class="thumb-box thumb-grad-h">
-                            <i class="fas fa-shield-halved thumb-icon"></i>
-                        </div>
+                        <img src="documentation/image/astuce-secrets-kubernetes.jpeg" alt="Illustration dédiée au déploiement sécurisé sur Kubernetes" loading="lazy">
                     </div>
                     <div class="astuce-content">
                         <span class="astuce-category security">Sécurité</span>
@@ -366,6 +375,10 @@ output.logstash:
                         <button class="astuce-read-more" type="button">Lire l'article <i class="fas fa-arrow-right"></i></button>
                     </div>
                     <div class="astuce-full hidden">
+                        <figure class="astuce-figure">
+                            <img src="documentation/image/astuce-secrets-kubernetes.jpeg" alt="Illustration dédiée au déploiement sécurisé sur Kubernetes">
+                            <figcaption>La sécurité Kubernetes commence dès la conception du déploiement et se poursuit dans les secrets, le RBAC et les mises à jour.</figcaption>
+                        </figure>
                         <h4>Le piège du Secret natif</h4>
                         <p>Un objet <code>Secret</code> Kubernetes est seulement encodé en base64, pas chiffré. Stocké tel quel dans etcd ou pire, commité en clair dans un dépôt Git pour un flux GitOps, il devient lisible par quiconque a accès au cluster ou au repo.</p>
                         <h4>Deux approches qui résolvent le problème GitOps</h4>
@@ -389,9 +402,7 @@ spec:
                 <!-- Astuce 8 -->
                 <article class="astuce-card" data-category="tools">
                     <div class="astuce-image">
-                        <div class="thumb-box thumb-grad-i">
-                            <i class="fas fa-layer-group thumb-icon"></i>
-                        </div>
+                        <img src="documentation/image/astuce-terraform-state.jpeg" alt="Illustration de bonnes pratiques associées à Terraform" loading="lazy">
                     </div>
                     <div class="astuce-content">
                         <span class="astuce-category tools">Outils</span>
@@ -407,6 +418,10 @@ spec:
                         <button class="astuce-read-more" type="button">Lire l'article <i class="fas fa-arrow-right"></i></button>
                     </div>
                     <div class="astuce-full hidden">
+                        <figure class="astuce-figure">
+                            <img src="documentation/image/astuce-terraform-state.jpeg" alt="Illustration de bonnes pratiques associées à Terraform">
+                            <figcaption>Le state est un artefact d'infrastructure critique : il doit être partagé, verrouillé et isolé par environnement.</figcaption>
+                        </figure>
                         <h4>Le state local est une bombe à retardement en équipe</h4>
                         <p>Dès que plus d'une personne applique du Terraform sur la même infrastructure, un fichier <code>terraform.tfstate</code> local ou committé en Git provoque tôt ou tard des écrasements concurrents et une dérive entre l'état réel et l'état connu.</p>
                         <h4>Les fondamentaux</h4>
@@ -432,9 +447,7 @@ spec:
                 <!-- Astuce 9 -->
                 <article class="astuce-card" data-category="kubernetes">
                     <div class="astuce-image">
-                        <div class="thumb-box thumb-grad-j">
-                            <i class="fas fa-arrows-rotate thumb-icon"></i>
-                        </div>
+                        <img src="documentation/image/astuce-rollbacks-canary.gif" alt="Illustration du déploiement progressif et du rollback" loading="lazy">
                     </div>
                     <div class="astuce-content">
                         <span class="astuce-category kubernetes">Kubernetes</span>
@@ -450,6 +463,10 @@ spec:
                         <button class="astuce-read-more" type="button">Lire l'article <i class="fas fa-arrow-right"></i></button>
                     </div>
                     <div class="astuce-full hidden">
+                        <figure class="astuce-figure">
+                            <img src="documentation/image/astuce-rollbacks-canary.gif" alt="Illustration du déploiement progressif et du rollback">
+                            <figcaption>Le déploiement progressif limite l'exposition d'une nouvelle version et rend le retour arrière rapide.</figcaption>
+                        </figure>
                         <h4>Le problème du "tout ou rien"</h4>
                         <p>Un <code>Deployment</code> standard remplace les pods par vagues, mais bascule 100% du trafic vers la nouvelle version sans vérification automatique — si un bug n'apparaît que sous charge réelle, tous les utilisateurs l'encaissent avant qu'un humain ne réagisse.</p>
                         <h4>Le déploiement progressif avec Argo Rollouts</h4>

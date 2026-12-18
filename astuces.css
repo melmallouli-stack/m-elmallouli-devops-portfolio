@@ -153,6 +153,57 @@
             font-size: 0.88rem;
             line-height: 1.5;
         }
+
+        .fiche-pratique {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 12px;
+            margin-bottom: 8px;
+        }
+
+        .fiche-pratique > div {
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 14px;
+            background: rgba(59, 130, 246, 0.05);
+        }
+
+        .fiche-pratique h4 {
+            margin: 0 0 8px;
+        }
+
+        .fiche-pratique p,
+        .fiche-pratique ul,
+        .fiche-pratique pre {
+            margin-top: 0;
+        }
+
+        .astuce-full.hidden,
+        .astuce-full > h4,
+        .astuce-full > p,
+        .astuce-full > ul,
+        .astuce-full > pre,
+        .astuce-full > .astuce-callout {
+            display: none;
+        }
+
+        .astuce-modal-body .astuce-full.hidden {
+            display: block;
+        }
+
+        .astuce-modal-body .astuce-full > h4,
+        .astuce-modal-body .astuce-full > p,
+        .astuce-modal-body .astuce-full > ul,
+        .astuce-modal-body .astuce-full > pre,
+        .astuce-modal-body .astuce-full > .astuce-callout {
+            display: none;
+        }
+
+        @media (max-width: 600px) {
+            .fiche-pratique {
+                grid-template-columns: 1fr;
+            }
+        }
         
         .astuce-content {
             padding: 25px;

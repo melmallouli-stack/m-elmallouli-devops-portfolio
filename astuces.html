@@ -108,14 +108,14 @@
                 <!-- Astuce 1 -->
                 <article class="astuce-card" data-category="cicd">
                     <div class="astuce-image">
-                        <img src="documentation/image/astuce-cicd-pipeline.jpeg" alt="Illustration des commandes et du fonctionnement d'un pipeline CI/CD" loading="lazy">
+                        <img src="documentation/image/fiche-cicd-self-healing.jpeg" alt="Pipeline CI/CD auto-réparable avec analyse et approbation" loading="lazy">
                     </div>
                     <div class="astuce-content">
                         <span class="astuce-category cicd">CI/CD</span>
-                        <h3 class="astuce-title">Optimiser vos pipelines GitLab CI/CD</h3>
+                        <h3 class="astuce-title">Fiche pratique : pipeline CI/CD auto-réparable</h3>
                         <p class="astuce-excerpt">
-                            Découvrez comment réduire le temps d'exécution de vos pipelines GitLab grâce au caching intelligent,
-                            aux jobs parallèles et à l'utilisation des runners dédiés.
+                            Détecter l'échec, analyser son contexte, préparer une correction limitée,
+                            rejouer les contrôles et exiger une approbation avant fusion.
                         </p>
                         <div class="astuce-meta">
                             <span class="astuce-date"><i class="far fa-calendar"></i> 15 Mars 2024</span>
@@ -125,9 +125,18 @@
                     </div>
                     <div class="astuce-full hidden">
                         <figure class="astuce-figure">
-                            <img src="documentation/image/astuce-cicd-pipeline.jpeg" alt="Illustration des commandes et du fonctionnement d'un pipeline CI/CD">
-                            <figcaption>Repérage du débit de livraison : identifier les commandes, les dépendances et les goulots d'étranglement du pipeline.</figcaption>
+                            <img src="documentation/image/fiche-cicd-self-healing.jpeg" alt="Pipeline CI/CD auto-réparable avec analyse et approbation">
+                            <figcaption>Flux recommandé : échec isolé, analyse du contexte, correction via merge request, nouvelle exécution et approbation humaine.</figcaption>
                         </figure>
+                        <div class="fiche-pratique">
+                            <div><h4>Objectif</h4><p>Résoudre un échec reproductible sans contourner les contrôles de qualité ni donner une autonomie totale à l'IA.</p></div>
+                            <div><h4>Procédure</h4><ul><li>Capturez logs, commit et dépendances.</li><li>Classez la cause : code, test, dépendance ou infrastructure.</li><li>Préparez une correction limitée en branche.</li><li>Rejouez les tests puis demandez une approbation.</li></ul></div>
+                            <div><h4>Contrôle utile</h4><pre><code>git diff --stat
+git diff --name-only origin/main...HEAD
+npm test
+npm run build</code></pre></div>
+                            <div><h4>Point de vigilance</h4><p>Limitez les relances automatiques. Après un nombre fixé d'échecs, escaladez vers un développeur pour éviter de masquer une panne réelle.</p></div>
+                        </div>
                         <h4>Le constat</h4>
                         <p>Un pipeline GitLab CI qui dépasse 15-20 minutes casse la boucle de feedback des développeurs. Les trois causes les plus fréquentes : aucune mise en cache des dépendances, des jobs exécutés en série alors qu'ils pourraient tourner en parallèle, et des runners génériques sous-dimensionnés.</p>
                         <h4>Les leviers qui fonctionnent</h4>
@@ -154,14 +163,14 @@
                 <!-- Astuce 2 -->
                 <article class="astuce-card" data-category="kubernetes">
                     <div class="astuce-image">
-                        <img src="documentation/image/astuce-kubernetes-port.gif" alt="Illustration métaphorique de Kubernetes comme port maritime" loading="lazy">
+                        <img src="documentation/image/fiche-kubernetes-bases.gif" alt="Container, Pod, Deployment, StatefulSet et DaemonSet" loading="lazy">
                     </div>
                     <div class="astuce-content">
                         <span class="astuce-category kubernetes">Kubernetes</span>
-                        <h3 class="astuce-title">Best practices pour les déploiements K8s</h3>
+                        <h3 class="astuce-title">Fiche pratique : choisir le bon objet Kubernetes</h3>
                         <p class="astuce-excerpt">
-                            Configuration des ressources (requests/limits), utilisation des probes de santé,
-                            stratégies de rollout et gestion des secrets en environnement de production.
+                            Distinguer le container, le Pod, le Deployment, le StatefulSet et le DaemonSet
+                            pour éviter un modèle de charge ou de stockage inadapté.
                         </p>
                         <div class="astuce-meta">
                             <span class="astuce-date"><i class="far fa-calendar"></i> 10 Mars 2024</span>
@@ -171,9 +180,17 @@
                     </div>
                     <div class="astuce-full hidden">
                         <figure class="astuce-figure">
-                            <img src="documentation/image/astuce-kubernetes-port.gif" alt="Illustration métaphorique de Kubernetes comme port maritime">
-                            <figcaption>Kubernetes orchestre les charges comme un port gère les conteneurs : API, scheduler, pods, nœuds et self-healing.</figcaption>
+                            <img src="documentation/image/fiche-kubernetes-bases.gif" alt="Container, Pod, Deployment, StatefulSet et DaemonSet">
+                            <figcaption>Le Pod encapsule les containers ; le Deployment maintient les réplicas ; les StatefulSet et DaemonSet répondent à des besoins spécialisés.</figcaption>
                         </figure>
+                        <div class="fiche-pratique">
+                            <div><h4>Objectif</h4><p>Choisir un objet Kubernetes adapté à la charge avant d'ajouter probes, ressources et règles de déploiement.</p></div>
+                            <div><h4>Choix rapide</h4><ul><li><strong>Container</strong> : process empaqueté.</li><li><strong>Pod</strong> : groupe avec réseau partagé.</li><li><strong>Deployment</strong> : réplicas interchangeables.</li><li><strong>StatefulSet</strong> : identité et stockage stables.</li><li><strong>DaemonSet</strong> : agent sur chaque nœud.</li></ul></div>
+                            <div><h4>Contrôle utile</h4><pre><code>kubectl get pods -n mon-espace
+kubectl describe pod &lt;pod&gt; -n mon-espace
+kubectl get deployment,statefulset,daemonset -n mon-espace</code></pre></div>
+                            <div><h4>Point de vigilance</h4><p>Ne placez pas une base répliquée dans un Deployment classique : elle a besoin d'une identité stable et d'un volume adapté.</p></div>
+                        </div>
                         <h4>Les bases non négociables</h4>
                         <ul>
                             <li><strong>Requests/limits CPU & mémoire</strong> sur chaque conteneur : sans elles, un pod peut saturer un nœud et déclencher des évictions en cascade.</li>
@@ -197,14 +214,14 @@ resources:
                 <!-- Astuce 3 -->
                 <article class="astuce-card" data-category="devops">
                     <div class="astuce-image">
-                        <img src="documentation/image/astuce-migration-cloud.gif" alt="Illustration comparative entre cloud architecte et architecte IA" loading="lazy">
+                        <img src="documentation/image/fiche-tickets-itil.jpeg" alt="Les quatre types de tickets ITIL : incident, demande, problème et changement" loading="lazy">
                     </div>
                     <div class="astuce-content">
                         <span class="astuce-category devops">DevOps</span>
-                        <h3 class="astuce-title">Migration Jira Data Center → Cloud</h3>
+                        <h3 class="astuce-title">Fiche pratique : bien classer les tickets ITSM</h3>
                         <p class="astuce-excerpt">
-                            Retour d'expérience complet sur la migration de Jira Data Center vers Jira Cloud :
-                            planification, tests, migration des données et optimisation post-migration.
+                            Utiliser les bonnes catégories — incident, demande, problème ou changement —
+                            pour accélérer le traitement et mesurer ce qui se passe réellement.
                         </p>
                         <div class="astuce-meta">
                             <span class="astuce-date"><i class="far fa-calendar"></i> 5 Mars 2024</span>
@@ -214,9 +231,15 @@ resources:
                     </div>
                     <div class="astuce-full hidden">
                         <figure class="astuce-figure">
-                            <img src="documentation/image/astuce-migration-cloud.gif" alt="Illustration comparative entre cloud architecte et architecte IA">
-                            <figcaption>Une migration Cloud doit couvrir les compétences, les outils, la gouvernance et les critères de reprise.</figcaption>
+                            <img src="documentation/image/fiche-tickets-itil.jpeg" alt="Les quatre types de tickets ITIL : incident, demande, problème et changement">
+                            <figcaption>Classer puis agir : rétablir, fournir, comprendre la cause racine et maîtriser les changements.</figcaption>
                         </figure>
+                        <div class="fiche-pratique">
+                            <div><h4>Objectif</h4><p>Attribuer le bon flux au bon besoin pour éviter de confondre restauration, livraison et amélioration durable.</p></div>
+                            <div><h4>Choix rapide</h4><ul><li><strong>Incident</strong> : service interrompu ou dégradé.</li><li><strong>Demande</strong> : besoin prévu dans le catalogue.</li><li><strong>Problème</strong> : cause d'incidents répétés.</li><li><strong>Changement</strong> : modification planifiée du service.</li></ul></div>
+                            <div><h4>Contrôle utile</h4><p>Pour chaque ticket vérifiez : priorité, impact, propriétaire, échéance, lien vers les autres types et preuve de clôture.</p></div>
+                            <div><h4>Point de vigilance</h4><p>Un incident répété doit produire un problème lié. Un changement ne doit pas être créé seulement après coup pour justifier une modification déjà faite.</p></div>
+                        </div>
                         <h4>Phase 1 — Audit</h4>
                         <p>Inventaire complet des projets, workflows, schémas de permissions, et surtout des plugins marketplace : c'est souvent le point bloquant, certains n'ayant pas d'équivalent Cloud.</p>
                         <h4>Phase 2 — Migration blanche</h4>
@@ -236,14 +259,14 @@ resources:
                 <!-- Astuce 4 -->
                 <article class="astuce-card" data-category="tools">
                     <div class="astuce-image">
-                        <img src="documentation/image/astuce-awx.gif" alt="Illustration technique des automatismes associés à AWX" loading="lazy">
+                        <img src="documentation/image/fiche-devops-stack.jpeg" alt="Architecture en couches du DevOps stack" loading="lazy">
                     </div>
                     <div class="astuce-content">
                         <span class="astuce-category tools">Outils</span>
-                        <h3 class="astuce-title">Automatisation avec Ansible AWX</h3>
+                        <h3 class="astuce-title">Fiche pratique : cartographier sa chaîne DevOps</h3>
                         <p class="astuce-excerpt">
-                            Création de playbooks réutilisables, gestion des inventaires dynamiques,
-                            mise en place de workflows complexes et intégration avec GitLab.
+                            Relier les langages, systèmes, réseaux, outils IaC, CI/CD, conteneurs,
+                            plateformes cloud, observabilité et maillage de services.
                         </p>
                         <div class="astuce-meta">
                             <span class="astuce-date"><i class="far fa-calendar"></i> 28 Février 2024</span>
@@ -253,9 +276,20 @@ resources:
                     </div>
                     <div class="astuce-full hidden">
                         <figure class="astuce-figure">
-                            <img src="documentation/image/astuce-awx.gif" alt="Illustration technique des automatismes associés à AWX">
-                            <figcaption>Automatiser consiste à documenter les règles, encadrer les accès et rendre chaque exécution répétable.</figcaption>
+                            <img src="documentation/image/fiche-devops-stack.jpeg" alt="Architecture en couches du DevOps stack">
+                            <figcaption>Chaque couche dépend des couches inférieures : identifier les responsabilités évite les diagnostics et les automatisations dispersés.</figcaption>
                         </figure>
+                        <div class="fiche-pratique">
+                            <div><h4>Objectif</h4><p>Cartographier chaque chaîne DevOps pour savoir qui construit, teste, déploie, observe et maintient un service.</p></div>
+                            <div><h4>Cartographie minimale</h4><ul><li>Système et réseau.</li><li>Code et gestion des versions.</li><li>CI/CD et infrastructures as code.</li><li>Conteneurs, cloud et service mesh.</li><li>Métriques, logs, traces et alertes.</li></ul></div>
+                            <div><h4>Contrôle utile</h4><pre><code># Pour chaque couche, documentez :
+responsable
+outil / service
+version
+données produites
+action en cas d'échec</code></pre></div>
+                            <div><h4>Point de vigilance</h4><p>Ne choisissez pas un outil pour chaque fonctionnalité. Préférez une chaîne limitée, intégrée et maîtrisée par l'équipe.</p></div>
+                        </div>
                         <h4>Pourquoi AWX plutôt que des playbooks lancés à la main</h4>
                         <p>AWX ajoute ce qui manque à Ansible en ligne de commande : traçabilité des exécutions, RBAC par équipe, planification, et un point d'entrée unique pour déclencher des jobs depuis GitLab CI via webhook.</p>
                         <h4>Points clés d'une mise en place propre</h4>
@@ -280,14 +314,14 @@ deploy_prod:
                 <!-- Astuce 5 -->
                 <article class="astuce-card" data-category="coordination">
                     <div class="astuce-image">
-                        <img src="documentation/image/astuce-accompagnement.jpeg" alt="Illustration de l'évolution des certifications et des compétences" loading="lazy">
+                        <img src="documentation/image/fiche-monitoring-production.jpeg" alt="Dashboard de monitoring Kubernetes avec alertes" loading="lazy">
                     </div>
                     <div class="astuce-content">
                         <span class="astuce-category coordination">Coordination</span>
-                        <h3 class="astuce-title">Accompagnement des équipes DevOps</h3>
+                        <h3 class="astuce-title">Fiche pratique : construire un monitoring Kubernetes utile</h3>
                         <p class="astuce-excerpt">
-                            Méthodologie pour former et accompagner les équipes projets dans l'adoption des pratiques
-                            DevOps : ateliers pratiques, documentation vivante, support personnalisé.
+                            Relier l'état du cluster, les métriques applicatives, les logs et les traces
+                            à des alertes orientées impact utilisateur.
                         </p>
                         <div class="astuce-meta">
                             <span class="astuce-date"><i class="far fa-calendar"></i> 20 Février 2024</span>
@@ -297,9 +331,18 @@ deploy_prod:
                     </div>
                     <div class="astuce-full hidden">
                         <figure class="astuce-figure">
-                            <img src="documentation/image/astuce-accompagnement.jpeg" alt="Illustration de l'évolution des certifications et des compétences">
-                            <figcaption>Les compétences doivent évoluer avec les pratiques : la formation reste utile si elle s'appuie sur des usages réels.</figcaption>
+                            <img src="documentation/image/fiche-monitoring-production.jpeg" alt="Dashboard de monitoring Kubernetes avec alertes">
+                            <figcaption>Un bon dashboard répond à quatre questions : quoi surveiller, où est la dérive, quelle alerte déclencher, quelle action prendre.</figcaption>
                         </figure>
+                        <div class="fiche-pratique">
+                            <div><h4>Objectif</h4><p>Détecter tôt une dégradation réelle et déclencher une réponse explicable plutôt qu'une alerte sans contexte.</p></div>
+                            <div><h4>Indicateurs minimaux</h4><ul><li>Santé des nœuds et pods.</li><li>CPU, mémoire, réseau et stockage.</li><li>Latence, erreurs et volume de requêtes.</li><li>Dernières alertes et erreurs applicatives.</li></ul></div>
+                            <div><h4>Contrôle utile</h4><pre><code>kubectl get nodes
+kubectl get pods -A
+kubectl top nodes
+kubectl top pods -A</code></pre></div>
+                            <div><h4>Point de vigilance</h4><p>Une alerte utile décrit l'impact, indique le seuil, contient un lien vers le runbook et évite les notifications répétitives.</p></div>
+                        </div>
                         <h4>Diagnostiquer avant de former</h4>
                         <p>Avant tout atelier, un diagnostic rapide des métriques DORA (fréquence de déploiement, lead time, taux d'échec des changements, MTTR) situe l'équipe et évite de former sur des sujets déjà maîtrisés.</p>
                         <h4>Ce qui fait adopter les pratiques durablement</h4>
@@ -316,14 +359,14 @@ deploy_prod:
                 <!-- Astuce 6 -->
                 <article class="astuce-card" data-category="cicd">
                     <div class="astuce-image">
-                        <img src="documentation/image/astuce-monitoring-pipelines.gif" alt="Illustration d'un tableau de monitoring industriel" loading="lazy">
+                        <img src="documentation/image/fiche-kubernetes-ecosystem.gif" alt="Écosystème des outils autour de Kubernetes" loading="lazy">
                     </div>
                     <div class="astuce-content">
                         <span class="astuce-category cicd">CI/CD</span>
-                        <h3 class="astuce-title">Monitoring des pipelines avec ELK</h3>
+                        <h3 class="astuce-title">Fiche pratique : intégrer les outils autour de Kubernetes</h3>
                         <p class="astuce-excerpt">
-                            Configuration d'ELK Stack pour monitorer les performances des pipelines CI/CD,
-                            détection des anomalies et création de dashboards personnalisés.
+                            Choisir les outils réseau, sécurité, observabilité, livraison et stockage
+                            sans empiler des composants redondants.
                         </p>
                         <div class="astuce-meta">
                             <span class="astuce-date"><i class="far fa-calendar"></i> 15 Février 2024</span>
@@ -333,9 +376,15 @@ deploy_prod:
                     </div>
                     <div class="astuce-full hidden">
                         <figure class="astuce-figure">
-                            <img src="documentation/image/astuce-monitoring-pipelines.gif" alt="Illustration d'un tableau de monitoring industriel">
-                            <figcaption>Un monitoring utile rassemble disponibilité, erreurs, tendances et alertes au même endroit.</figcaption>
+                            <img src="documentation/image/fiche-kubernetes-ecosystem.gif" alt="Écosystème des outils autour de Kubernetes">
+                            <figcaption>Commencer par le besoin opérationnel ; choisir ensuite les outils les plus simples à exploiter, mettre à jour et restaurer.</figcaption>
                         </figure>
+                        <div class="fiche-pratique">
+                            <div><h4>Objectif</h4><p>Construire une plateforme Kubernetes cohérente sans multiplier les outils qui résolvent le même problème.</p></div>
+                            <div><h4>Découpage</h4><ul><li>Réseau : CNI, service mesh, DNS.</li><li>Livraison : GitOps, Helm, registries.</li><li>Observabilité : métriques, logs, traces.</li><li>Sécurité : identité, politique, chiffrement.</li></ul></div>
+                            <div><h4>Contrôle utile</h4><p>Pour chaque ajout, notez le besoin, la valeur apportée, le coût d'exploitation, le mode de restauration et le propriétaire.</p></div>
+                            <div><h4>Point de vigilance</h4><p>Un outil populaire n'est pas nécessairement adapté à votre échelle. Mesurez sa maintenance, son support et sa compatibilité avant adoption.</p></div>
+                        </div>
                         <h4>Pourquoi monitorer les pipelines eux-mêmes</h4>
                         <p>Au-delà des logs applicatifs, suivre la santé du pipeline CI/CD (durée par job, taux d'échec, temps d'attente en file) permet de détecter une dérive avant qu'elle ne devienne un vrai problème de productivité pour toute l'équipe.</p>
                         <h4>Mise en place</h4>
@@ -359,14 +408,14 @@ output.logstash:
                 <!-- Astuce 7 -->
                 <article class="astuce-card" data-category="security">
                     <div class="astuce-image">
-                        <img src="documentation/image/astuce-secrets-kubernetes.jpeg" alt="Illustration dédiée au déploiement sécurisé sur Kubernetes" loading="lazy">
+                        <img src="documentation/image/fiche-kubernetes-ecosystem.gif" alt="Écosystème des outils de sécurité autour de Kubernetes" loading="lazy">
                     </div>
                     <div class="astuce-content">
                         <span class="astuce-category security">Sécurité</span>
-                        <h3 class="astuce-title">Sécuriser les secrets dans Kubernetes</h3>
+                        <h3 class="astuce-title">Fiche pratique : sécuriser les secrets Kubernetes</h3>
                         <p class="astuce-excerpt">
-                            Pourquoi un Secret Kubernetes natif ne suffit pas, et comment le coupler à un coffre-fort
-                            externe pour un flux GitOps sûr de bout en bout.
+                            Vérifier le chiffrement, limiter les droits RBAC, exclure les secrets de Git
+                            et préparer leur rotation avant qu'ils ne soient compromis.
                         </p>
                         <div class="astuce-meta">
                             <span class="astuce-date"><i class="far fa-calendar"></i> 2 Avril 2024</span>
@@ -376,9 +425,17 @@ output.logstash:
                     </div>
                     <div class="astuce-full hidden">
                         <figure class="astuce-figure">
-                            <img src="documentation/image/astuce-secrets-kubernetes.jpeg" alt="Illustration dédiée au déploiement sécurisé sur Kubernetes">
-                            <figcaption>La sécurité Kubernetes commence dès la conception du déploiement et se poursuit dans les secrets, le RBAC et les mises à jour.</figcaption>
+                            <img src="documentation/image/fiche-kubernetes-ecosystem.gif" alt="Écosystème des outils de sécurité autour de Kubernetes">
+                            <figcaption>Les outils entourant Kubernetes doivent couvrir l'identité, le réseau, le chiffrement, les politiques et la supervision.</figcaption>
                         </figure>
+                        <div class="fiche-pratique">
+                            <div><h4>Objectif</h4><p>Empêcher qu'un secret soit lisible dans Git, accessible hors périmètre ou conservé après une compromission.</p></div>
+                            <div><h4>Procédure</h4><ul><li>Ne commitez jamais le secret en clair.</li><li>Utilisez un coffre ou Sealed Secrets.</li><li>Limitez l'accès par RBAC et namespace.</li><li>Chiffrez etcd et planifiez la rotation.</li></ul></div>
+                            <div><h4>Contrôle utile</h4><pre><code>kubectl get secrets -n mon-espace
+kubectl auth can-i get secrets \
+  --as system:serviceaccount:mon-espace:app</code></pre></div>
+                            <div><h4>Point de vigilance</h4><p>Base64 n'est pas du chiffrement. Si un secret a été exposé dans Git, il faut le faire tourner : supprimer l'historique seul ne suffit pas.</p></div>
+                        </div>
                         <h4>Le piège du Secret natif</h4>
                         <p>Un objet <code>Secret</code> Kubernetes est seulement encodé en base64, pas chiffré. Stocké tel quel dans etcd ou pire, commité en clair dans un dépôt Git pour un flux GitOps, il devient lisible par quiconque a accès au cluster ou au repo.</p>
                         <h4>Deux approches qui résolvent le problème GitOps</h4>
@@ -402,14 +459,14 @@ spec:
                 <!-- Astuce 8 -->
                 <article class="astuce-card" data-category="tools">
                     <div class="astuce-image">
-                        <img src="documentation/image/astuce-terraform-state.jpeg" alt="Illustration de bonnes pratiques associées à Terraform" loading="lazy">
+                        <img src="documentation/image/fiche-terraform-commandes.jpeg" alt="Aide-mémoire des commandes Terraform" loading="lazy">
                     </div>
                     <div class="astuce-content">
                         <span class="astuce-category tools">Outils</span>
-                        <h3 class="astuce-title">Gérer le state Terraform en équipe</h3>
+                        <h3 class="astuce-title">Fiche pratique : les commandes Terraform indispensables</h3>
                         <p class="astuce-excerpt">
-                            Backend distant, verrouillage, isolation par environnement : les règles pour qu'un state
-                            Terraform partagé ne devienne pas une source d'incidents.
+                            Une aide-mémoire du cycle init, plan, apply, state, import, workspace
+                            et unlock, avec les précautions à appliquer en équipe.
                         </p>
                         <div class="astuce-meta">
                             <span class="astuce-date"><i class="far fa-calendar"></i> 18 Avril 2024</span>
@@ -419,9 +476,19 @@ spec:
                     </div>
                     <div class="astuce-full hidden">
                         <figure class="astuce-figure">
-                            <img src="documentation/image/astuce-terraform-state.jpeg" alt="Illustration de bonnes pratiques associées à Terraform">
-                            <figcaption>Le state est un artefact d'infrastructure critique : il doit être partagé, verrouillé et isolé par environnement.</figcaption>
+                            <img src="documentation/image/fiche-terraform-commandes.jpeg" alt="Aide-mémoire des commandes Terraform">
+                            <figcaption>Avant une modification : init, plan et validation. Après l'application : show, state list et refresh pour contrôler l'état réel.</figcaption>
                         </figure>
+                        <div class="fiche-pratique">
+                            <div><h4>Objectif</h4><p>Appliquer Terraform avec une séquence prévisible, traçable et adaptée au travail partagé.</p></div>
+                            <div><h4>Cycle utile</h4><ul><li><strong>init</strong> : préparer les providers et le backend.</li><li><strong>validate / fmt</strong> : vérifier la syntaxe.</li><li><strong>plan</strong> : relire les changements avant tout merge.</li><li><strong>apply</strong> : appliquer seulement un plan approuvé.</li></ul></div>
+                            <div><h4>Contrôle utile</h4><pre><code>terraform fmt -check -recursive
+terraform validate
+terraform plan -out=tfplan
+terraform show tfplan
+terraform state list</code></pre></div>
+                            <div><h4>Point de vigilance</h4><p>Ne lancez pas <code>apply</code> sur une ressource créée hors Terraform. Utilisez d'abord <code>import</code>, puis vérifiez le plan.</p></div>
+                        </div>
                         <h4>Le state local est une bombe à retardement en équipe</h4>
                         <p>Dès que plus d'une personne applique du Terraform sur la même infrastructure, un fichier <code>terraform.tfstate</code> local ou committé en Git provoque tôt ou tard des écrasements concurrents et une dérive entre l'état réel et l'état connu.</p>
                         <h4>Les fondamentaux</h4>
@@ -447,14 +514,14 @@ spec:
                 <!-- Astuce 9 -->
                 <article class="astuce-card" data-category="kubernetes">
                     <div class="astuce-image">
-                        <img src="documentation/image/astuce-rollbacks-canary.gif" alt="Illustration du déploiement progressif et du rollback" loading="lazy">
+                        <img src="documentation/image/fiche-git-annulation.jpeg" alt="Huit erreurs Git courantes et leurs corrections" loading="lazy">
                     </div>
                     <div class="astuce-content">
                         <span class="astuce-category kubernetes">Kubernetes</span>
-                        <h3 class="astuce-title">Rollbacks sereins avec le déploiement progressif</h3>
+                        <h3 class="astuce-title">Fiche pratique : annuler une erreur Git sans perdre le code</h3>
                         <p class="astuce-excerpt">
-                            Canary, analyse automatisée et rollback en un clic : comment le déploiement progressif
-                            réduit le stress des mises en production.
+                            Restaurer un fichier, corriger un commit, annuler les changements indexés
+                            ou revenir à un état sûr selon la situation.
                         </p>
                         <div class="astuce-meta">
                             <span class="astuce-date"><i class="far fa-calendar"></i> 30 Avril 2024</span>
@@ -464,9 +531,18 @@ spec:
                     </div>
                     <div class="astuce-full hidden">
                         <figure class="astuce-figure">
-                            <img src="documentation/image/astuce-rollbacks-canary.gif" alt="Illustration du déploiement progressif et du rollback">
-                            <figcaption>Le déploiement progressif limite l'exposition d'une nouvelle version et rend le retour arrière rapide.</figcaption>
+                            <img src="documentation/image/fiche-git-annulation.jpeg" alt="Huit erreurs Git courantes et leurs corrections">
+                            <figcaption>Choisir la bonne commande selon l'état du travail : fichier local, staging, commit local ou commit déjà partagé.</figcaption>
                         </figure>
+                        <div class="fiche-pratique">
+                            <div><h4>Objectif</h4><p>Revenir en arrière sans supprimer du travail ou réécrire une branche déjà utilisée par d'autres.</p></div>
+                            <div><h4>Choix rapide</h4><ul><li>Fichier modifié : <code>git restore &lt;fichier&gt;</code>.</li><li>Fichier indexé : <code>git restore --staged &lt;fichier&gt;</code>.</li><li>Commit local : <code>git reset --soft HEAD~1</code>.</li><li>Commit partagé : <code>git revert &lt;commit&gt;</code>.</li></ul></div>
+                            <div><h4>Contrôle utile</h4><pre><code>git status
+git diff
+git diff --staged
+git reflog -n 10</code></pre></div>
+                            <div><h4>Point de vigilance</h4><p>Évitez <code>git reset --hard</code> et toute suppression forcée de branche tant que vous n'avez pas vérifié <code>git status</code> et conservé une copie sûre.</p></div>
+                        </div>
                         <h4>Le problème du "tout ou rien"</h4>
                         <p>Un <code>Deployment</code> standard remplace les pods par vagues, mais bascule 100% du trafic vers la nouvelle version sans vérification automatique — si un bug n'apparaît que sous charge réelle, tous les utilisateurs l'encaissent avant qu'un humain ne réagisse.</p>
                         <h4>Le déploiement progressif avec Argo Rollouts</h4>
